@@ -13,8 +13,8 @@ import { KEYS } from '@/constants/key'
 import { URLS } from '@/constants/url'
 
 // O'quvchi menyusidagi bu bandlar faqat Start Pro tarifida (va sinov muddatida) ko'rinadi;
-// oddiy Start'da "Ota-ona uchun" va "Chat" yashiriladi
-const PRO_ONLY_STUDENT_MENU_KEYS = ['parent-qr', 'chat']
+// oddiy Start'da "Ota-ona uchun" yashiriladi ("Chat" esa Start'da ham ochiq)
+const PRO_ONLY_STUDENT_MENU_KEYS = ['parent-qr']
 
 const HIDDEN_MENU_KEYS_WHEN_INACTIVE = [
   'diagnostics-history',

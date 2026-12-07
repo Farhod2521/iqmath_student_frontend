@@ -2,7 +2,7 @@
 import { config } from '@/config'
 import { get } from 'lodash'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, BookOpen, FileText, Lock } from 'lucide-react'
+import { ArrowRight, BookOpen, Crown, FileText, Lock } from 'lucide-react'
 
 const DEFAULT_THEME = { accent: '#3B6FF6', soft: '#EAF0FF' }
 
@@ -11,7 +11,8 @@ const DEFAULT_THEME = { accent: '#3B6FF6', soft: '#EAF0FF' }
  * dars/mashq soni va progress. `locked` — obuna yo'q: rasm ustida qulf.
  */
 // children berilsa — pastki qism (dars/mashq, progress) o'rniga shu ko'rsatiladi (masalan, diagnostika kartasi)
-const CardSubject = ({ item, onClick, theme = DEFAULT_THEME, locked = false, children }) => {
+// requiresPro — Start tarifida tanlanmagan fan: qulf ustida "Start Pro" belgisi va izoh
+const CardSubject = ({ item, onClick, theme = DEFAULT_THEME, locked = false, requiresPro = false, children }) => {
   const { t, i18n } = useTranslation()
   const { accent, soft } = theme
 
@@ -47,11 +48,22 @@ const CardSubject = ({ item, onClick, theme = DEFAULT_THEME, locked = false, chi
           }}
         />
         {locked ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[1px]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-black/20 backdrop-blur-[1px]">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-lg">
               <Lock size={18} style={{ color: accent }} />
             </span>
+            {requiresPro ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#1E3A8A] to-[#3B6FF6] px-2.5 py-1 text-[11px] font-bold text-white shadow-md">
+                <Crown size={12} />
+                Start Pro
+              </span>
+            ) : null}
           </div>
+        ) : null}
+        {requiresPro ? (
+          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-[#5B6478] shadow">
+            {t('subjectNotActive', i18n.language === 'ru' ? 'Неактивно' : 'Faol emas')}
+          </span>
         ) : null}
       </div>
 
@@ -70,6 +82,17 @@ const CardSubject = ({ item, onClick, theme = DEFAULT_THEME, locked = false, chi
             {locked ? <Lock size={15} /> : <ArrowRight size={16} strokeWidth={2.4} />}
           </span>
         </div>
+
+        {requiresPro ? (
+          <p className="mt-2 text-[11px] font-medium leading-snug text-[#3B6FF6] sm:text-xs">
+            {t(
+              'subjectStartProHint',
+              i18n.language === 'ru'
+                ? 'Все предметы доступны в тарифе Start Pro'
+                : "Start Pro tarifida istalgan fan ochiq"
+            )}
+          </p>
+        ) : null}
 
         {children || (
         <>
