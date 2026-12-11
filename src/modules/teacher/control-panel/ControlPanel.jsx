@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, ChevronUp, Info, Layers, Loader2, MessageCircleMore, Rocket, Send, UserRound } from 'lucide-react'
+import { Check, ChevronUp, Info, Layers, Loader2, MessageCircleMore, Rocket, Send, Snowflake, Sparkles, UserRound } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { request } from '@/services/api'
 import { URLS } from '@/constants/url'
@@ -28,6 +28,10 @@ const TEXTS = {
     chatDesc: 'Start tarifidagi o‘quvchilar uchun chat bo‘limini ko‘rsatish.',
     mentorTitle: 'Mentorga savol yuborish',
     mentorDesc: 'Start tarifidagi o‘quvchilar masala bo‘yicha mentorga savol yubora oladi.',
+    effectSection: 'Effekt',
+    snowTitle: 'Qor effekti',
+    snowDesc: 'Yoqilsa — mobil ilovada barcha foydalanuvchilar ekranida qor yog‘adi. O‘chirilsa — qor ko‘rinmaydi.',
+    mobileBadge: 'Mobil',
     proNote: 'Start Pro tarifida bu imkoniyatlarning barchasi doim ochiq.'
   },
   ru: {
@@ -51,6 +55,10 @@ const TEXTS = {
     chatDesc: 'Показывать раздел чата ученикам тарифа Start.',
     mentorTitle: 'Отправка вопроса ментору',
     mentorDesc: 'Ученики тарифа Start могут отправить вопрос ментору по задаче.',
+    effectSection: 'Эффект',
+    snowTitle: 'Эффект снега',
+    snowDesc: 'Включено — в мобильном приложении у всех пользователей идёт снег. Отключено — снега нет.',
+    mobileBadge: 'Mobile',
     proNote: 'В тарифе Start Pro все эти возможности всегда открыты.'
   }
 }
@@ -263,6 +271,17 @@ export default function ControlPanel() {
           description={text.mentorDesc}
           badge="Start"
           {...rowProps('start_send_to_mentor')}
+        />
+      </SectionCard>
+
+      <SectionCard icon={Sparkles} title={text.effectSection}>
+        <SettingRow
+          icon={Snowflake}
+          iconClass="bg-[#ECFEFF] text-[#0891B2]"
+          title={text.snowTitle}
+          description={text.snowDesc}
+          badge={text.mobileBadge}
+          {...rowProps('snow_effect')}
         />
       </SectionCard>
 
