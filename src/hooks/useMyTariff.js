@@ -29,6 +29,11 @@ export function useMyTariff(enabled = true) {
   // Sinov muddatida — admin sozlamasidagi default tarif (Start / Start Pro); eski backend bo'lsa Start Pro
   const trialTariff = sub.trial_tariff || null
   const isPro = isActive && (tariff ? !!tariff.is_pro : trialTariff ? !!trialTariff.is_pro : true)
+  // Mentor "Boshqaruv" sahifasidagi sozlamalar (Start'da nima ochiq). Eski backend bo'lsa — avvalgidek isPro
+  const features = sub.features || null
+  const canSendMentor = isActive && (features ? !!features.send_to_mentor : isPro)
+  // Chat: faqat faol Start obunada mentor o'chirib qo'ysa yashiriladi
+  const canChat = !isActive || !features || !!features.chat
   const tariffName = tariff
     ? (i18n.language === 'ru' ? tariff.name_ru : tariff.name_uz) || tariff.name || ''
     : trialTariff?.name || ''
@@ -42,6 +47,8 @@ export function useMyTariff(enabled = true) {
     isActive,
     isTrial,
     isPro,
+    canSendMentor,
+    canChat,
     tariff,
     tariffName
   }

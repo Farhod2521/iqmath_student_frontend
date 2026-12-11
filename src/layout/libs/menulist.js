@@ -11,7 +11,7 @@ import { LuUsers } from 'react-icons/lu'
 import { LuShoppingBag } from 'react-icons/lu'
 import { HiChatBubbleLeftRight } from 'react-icons/hi2'
 import { RiCoupon5Line } from 'react-icons/ri'
-import { BarChart3, Crown, Swords, Trophy, History, Gift, ClipboardList, Medal, Users } from 'lucide-react'
+import { BarChart3, Crown, Swords, Trophy, History, Gift, ClipboardList, Medal, Users, SlidersHorizontal } from 'lucide-react'
 import { MdOutlinePayments, MdWarning } from 'react-icons/md'
 import { FaAddressBook, FaDollarSign, FaTag } from 'react-icons/fa'
 import ProductsIcon from '@/components/icons/products'
@@ -602,6 +602,19 @@ export const getMenuItems = (t) => [
     label: t('trialSettingsMenu'),
     icon: (isActive) => (
       <Gift
+        className={isActive ? 'text-white' : 'text-[#5d87ff] group-hover:text-white transition-colors duration-300'}
+        size={24}
+      />
+    ),
+    roles: [RolesList.TEACHER, RolesList.SUPERADMIN],
+    type: MenuType.LINK
+  },
+  {
+    key: 'control-panel',
+    path: '/dashboard/teacher/boshqaruv',
+    label: t('controlPanelMenu'),
+    icon: (isActive) => (
+      <SlidersHorizontal
         className={isActive ? 'text-white' : 'text-[#5d87ff] group-hover:text-white transition-colors duration-300'}
         size={24}
       />

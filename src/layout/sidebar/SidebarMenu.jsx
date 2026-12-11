@@ -49,8 +49,10 @@ const SidebarMenu = () => {
 
   // Tarif ma'lumoti kelguncha Pro bandlari ko'rsatilmaydi (Start'da "miltillab" chiqmasin)
   const isStudent = userRole === 'student'
-  const { loaded: tariffLoaded, isError: tariffError, isPro } = useMyTariff(isStudent)
+  const { loaded: tariffLoaded, isError: tariffError, isPro, canChat } = useMyTariff(isStudent)
   const hideProMenus = isStudent && !tariffError && (!tariffLoaded || !isPro)
+  // Start'da chatni mentor "Boshqaruv" sahifasida o'chirib qo'ygan bo'lsa
+  const hideChat = isStudent && tariffLoaded && !tariffError && !canChat
   // "Bog'lanish" (Telegram) — faqat oddiy Start'da; Start Pro'da uning o'rniga "Chat" bor
   const showStartContact = isStudent && tariffLoaded && !tariffError && !isPro
 
@@ -73,6 +75,7 @@ const SidebarMenu = () => {
       if (item.key === 'library' && hideLibrary) return false
       if (hideProMenus && PRO_ONLY_STUDENT_MENU_KEYS.includes(item.key)) return false
       if (item.key === 'contact-help' && !showStartContact) return false
+      if (item.key === 'chat' && hideChat) return false
       if (role && item.roles && Array.isArray(item.roles)) {
         return item.roles.includes(userRole)
       }

@@ -7,6 +7,7 @@ export const URLS = {
   freeLesson: '/api/v1/management/free-lesson/',
   freeLessonList: '/api/v1/management/free-lesson/list/',
   subscriptionSetting: '/api/v1/payments/superadmin/subscription-setting/',
+  tariffFeatures: '/api/v1/payments/superadmin/tariff-features/',
   teacherProfile: '/api/v1/auth/teacher/profile/',
   olimpiadaQuizList: '/api/v1/quiz/sciences/list/',
   quizTest: '/api/v1/quiz/quizzes/',

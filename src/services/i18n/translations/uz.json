@@ -9,6 +9,7 @@
   "ligaWinners": "G'oliblar",
   "freeLessonsMenu": "Arizalar",
   "trialSettingsMenu": "Tekin muddat",
+  "controlPanelMenu": "Boshqaruv",
   "childSwitch": {
     "resend": "Kodni qayta yuborish",
     "resendIn": "Kodni qayta yuborish: {{time}}",

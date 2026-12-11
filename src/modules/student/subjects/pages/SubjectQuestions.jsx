@@ -67,8 +67,8 @@ export default function SubjectQuestions({ title, subtitle, onBack, onClose }) {
   const { mutate: sendToMentor } = usePostQuery({
     listKeyId: 'send-to-mentor'
   })
-  // Start Pro tarifi (mentorga yuborish faqat shunda)
-  const { isPro } = useMyTariff()
+  // Mentorga yuborish: Start Pro'da doim, Start'da — mentor "Boshqaruv"da yoqqan bo'lsa
+  const { canSendMentor } = useMyTariff()
 
   useEffect(() => {
     const loadMathQuillStyles = async () => {
@@ -466,8 +466,8 @@ export default function SubjectQuestions({ title, subtitle, onBack, onClose }) {
             >
               {t('close')}
             </Button>
-            {/* Misolni mentorga yuborish — faqat Start Pro (oddiy Start'da yo'q) */}
-            {isPro ? (
+            {/* Misolni mentorga yuborish — Start Pro yoki Boshqaruvda yoqilgan Start */}
+            {canSendMentor ? (
               <Button
                 className="px-4 bg-[#007AFF] py-2 rounded-md  text-white hover:bg-blue-600 transition-colors"
                 onPress={handleSendAllToMentor}

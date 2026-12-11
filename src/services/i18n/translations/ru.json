@@ -9,6 +9,7 @@
   "ligaWinners": "Победители",
   "freeLessonsMenu": "Заявки",
   "trialSettingsMenu": "Бесплатный период",
+  "controlPanelMenu": "Управление",
   "childSwitch": {
     "resend": "Отправить код повторно",
     "resendIn": "Повторная отправка через {{time}}",
