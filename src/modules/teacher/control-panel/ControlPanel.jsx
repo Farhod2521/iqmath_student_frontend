@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, ChevronUp, Info, Layers, Loader2, MessageCircleMore, Rocket, Send, Snowflake, Sparkles, UserRound } from 'lucide-react'
+import { Check, ChevronUp, Info, Layers, Loader2, MessageCircleMore, Rocket, Send, Smartphone, Snowflake, Sparkles, UserRound } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { request } from '@/services/api'
 import { URLS } from '@/constants/url'
@@ -32,7 +32,19 @@ const TEXTS = {
     snowTitle: 'Qor effekti',
     snowDesc: 'Yoqilsa — mobil ilovada barcha foydalanuvchilar ekranida qor yog‘adi. O‘chirilsa — qor ko‘rinmaydi.',
     mobileBadge: 'Mobil',
-    proNote: 'Start Pro tarifida bu imkoniyatlarning barchasi doim ochiq.'
+    proNote: 'Start Pro tarifida bu imkoniyatlarning barchasi doim ochiq.',
+    versionSection: 'Mobil ilova versiyasi',
+    versionHint:
+      'Yangi versiya Play Market yoki App Store’da chiqqandan keyin shu yerga uning raqamini yozing (masalan, 1.2.0). Eski versiyadagi foydalanuvchilarga ilovani ochganda “Yangilang” oynasi chiqadi.',
+    versionWarn: 'Versiyani do‘konda chiqmasdan oldin yozmang — aks holda foydalanuvchi do‘konda yangilanishni topa olmaydi.',
+    androidTitle: 'Android — Play Market',
+    iosTitle: 'iOS — App Store',
+    latestVersion: 'So‘nggi versiya',
+    forceTitle: 'Majburiy yangilash',
+    forceOn: 'Yangilamaguncha ilova ochilmaydi',
+    forceOff: '“Keyinroq” tugmasi bor (kuniga bir marta eslatadi)',
+    save: 'Saqlash',
+    invalidVersion: 'Versiya 1.2.0 ko‘rinishida bo‘lishi kerak'
   },
   ru: {
     title: 'Управление',
@@ -59,7 +71,19 @@ const TEXTS = {
     snowTitle: 'Эффект снега',
     snowDesc: 'Включено — в мобильном приложении у всех пользователей идёт снег. Отключено — снега нет.',
     mobileBadge: 'Mobile',
-    proNote: 'В тарифе Start Pro все эти возможности всегда открыты.'
+    proNote: 'В тарифе Start Pro все эти возможности всегда открыты.',
+    versionSection: 'Версия мобильного приложения',
+    versionHint:
+      'После выхода новой версии в Play Market или App Store впишите сюда её номер (например, 1.2.0). Пользователям старой версии при открытии приложения появится окно «Обновите».',
+    versionWarn: 'Не указывайте версию до её появления в магазине — иначе пользователь не найдёт обновление.',
+    androidTitle: 'Android — Play Market',
+    iosTitle: 'iOS — App Store',
+    latestVersion: 'Последняя версия',
+    forceTitle: 'Обязательное обновление',
+    forceOn: 'Без обновления приложение не откроется',
+    forceOff: 'Есть кнопка «Позже» (напоминает раз в день)',
+    save: 'Сохранить',
+    invalidVersion: 'Версия должна быть в формате 1.2.0'
   }
 }
 
@@ -192,6 +216,136 @@ function SectionCard({ icon: Icon, title, children }) {
   )
 }
 
+const VERSION_KEY = ['mobile-version']
+const VERSION_RE = /^\d+(\.\d+){0,3}$/
+
+function VersionRow({ platform, title, iconClass, data, text, onSaved }) {
+  const versionKey = `${platform}_latest_version`
+  const forceKey = `${platform}_force_update`
+  const [version, setVersion] = useState(data?.[versionKey] || '')
+  const [force, setForce] = useState(!!data?.[forceKey])
+  const [saving, setSaving] = useState(false)
+
+  const trimmed = version.trim()
+  const valid = VERSION_RE.test(trimmed)
+  const changed = trimmed !== (data?.[versionKey] || '') || force !== !!data?.[forceKey]
+
+  const save = async () => {
+    if (!valid) {
+      toast.error(text.invalidVersion)
+      return
+    }
+    setSaving(true)
+    try {
+      const res = await request.patch(URLS.mobileVersion, { [versionKey]: trimmed, [forceKey]: force })
+      onSaved(res.data)
+      toast.success(text.saved)
+    } catch (err) {
+      const data = err?.response?.data
+      toast.error(data?.[versionKey]?.[0] || data?.detail || text.error)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="py-5">
+      <div className="flex items-start gap-4">
+        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] ${iconClass}`}>
+          <Smartphone size={22} strokeWidth={1.8} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-[16px] font-semibold text-[#0B1B3F]">{title}</h3>
+            <span className="rounded-md bg-[#EFF6FF] px-2 py-0.5 text-[12px] font-semibold text-[#2563EB]">
+              {text.mobileBadge}
+            </span>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-end gap-4">
+            <label className="flex flex-col gap-1">
+              <span className="text-[13px] font-medium text-[#64748B]">{text.latestVersion}</span>
+              <input
+                value={version}
+                onChange={(e) => setVersion(e.target.value)}
+                placeholder="1.2.0"
+                inputMode="decimal"
+                className={`h-11 w-[140px] rounded-[12px] border px-3 text-[15px] font-semibold text-[#0B1B3F] outline-none transition-colors focus:border-[#2563EB] ${
+                  trimmed && !valid ? 'border-[#EF4444]' : 'border-[#E2E8F0]'
+                }`}
+              />
+            </label>
+
+            <div className="flex items-center gap-3">
+              <Toggle checked={force} disabled={saving} onChange={setForce} label={text.forceTitle} />
+              <div>
+                <p className="text-[14px] font-semibold text-[#0B1B3F]">{text.forceTitle}</p>
+                <p className="text-[13px] text-[#64748B]">{force ? text.forceOn : text.forceOff}</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={save}
+              disabled={!changed || saving}
+              className="ml-auto inline-flex h-11 items-center gap-2 rounded-[12px] bg-[#2563EB] px-5 text-[14px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {saving && <Loader2 size={15} className="animate-spin" />}
+              {text.save}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MobileVersionSection({ text }) {
+  const queryClient = useQueryClient()
+  const { data, isLoading } = useQuery(VERSION_KEY, () => request.get(URLS.mobileVersion).then((res) => res.data))
+  const onSaved = (next) => queryClient.setQueryData(VERSION_KEY, next)
+
+  return (
+    <SectionCard icon={Smartphone} title={text.versionSection}>
+      <div className="py-4">
+        <p className="flex items-start gap-2 text-[14px] leading-[20px] text-[#64748B]">
+          <Info size={17} className="mt-[1px] shrink-0 text-[#2563EB]" />
+          {text.versionHint}
+        </p>
+        <p className="mt-2 rounded-[12px] bg-[#FFF7ED] px-3 py-2 text-[13px] leading-[18px] text-[#C2410C]">
+          {text.versionWarn}
+        </p>
+      </div>
+      {isLoading ? (
+        <div className="flex items-center justify-center py-8">
+          <Loader2 className="animate-spin text-[#2563EB]" size={22} />
+        </div>
+      ) : (
+        <>
+          <VersionRow
+            key={`android-${data?.android_latest_version}-${data?.android_force_update}`}
+            platform="android"
+            title={text.androidTitle}
+            iconClass="bg-[#F0FDF4] text-[#16A34A]"
+            data={data}
+            text={text}
+            onSaved={onSaved}
+          />
+          <VersionRow
+            key={`ios-${data?.ios_latest_version}-${data?.ios_force_update}`}
+            platform="ios"
+            title={text.iosTitle}
+            iconClass="bg-[#F1F5F9] text-[#0B1B3F]"
+            data={data}
+            text={text}
+            onSaved={onSaved}
+          />
+        </>
+      )}
+    </SectionCard>
+  )
+}
+
 export default function ControlPanel() {
   const { i18n } = useTranslation()
   const text = TEXTS[i18n.language === 'ru' ? 'ru' : 'uz']
@@ -284,6 +438,8 @@ export default function ControlPanel() {
           {...rowProps('snow_effect')}
         />
       </SectionCard>
+
+      <MobileVersionSection text={text} />
 
       <p className="flex items-center gap-2 text-[13px] text-[#64748B]">
         <Info size={15} className="text-[#94A3B8]" />

@@ -8,6 +8,7 @@ export const URLS = {
   freeLessonList: '/api/v1/management/free-lesson/list/',
   subscriptionSetting: '/api/v1/payments/superadmin/subscription-setting/',
   tariffFeatures: '/api/v1/payments/superadmin/tariff-features/',
+  mobileVersion: '/api/v1/management/mobile/version/',
   teacherProfile: '/api/v1/auth/teacher/profile/',
   olimpiadaQuizList: '/api/v1/quiz/sciences/list/',
   quizTest: '/api/v1/quiz/quizzes/',
