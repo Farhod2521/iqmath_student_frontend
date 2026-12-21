@@ -470,6 +470,19 @@ export const getMenuItems = (t) => [
     roles: [RolesList.TEACHER],
     type: MenuType.LINK
   },
+  {
+    key: 'teacher-tutor-groups',
+    path: '/dashboard/teacher/tutor-groups',
+    label: t('mentorTutorGroups.menuLabel'),
+    icon: (isActive) => (
+      <FiLayers
+        className={isActive ? 'text-white' : 'text-[#5d87ff] group-hover:text-white transition-colors duration-300'}
+        size={26}
+      />
+    ),
+    roles: [RolesList.TEACHER, RolesList.SUPERADMIN],
+    type: MenuType.LINK
+  },
   // {
   //   key: 'mental-games',
   //   path: '/dashboard/games',

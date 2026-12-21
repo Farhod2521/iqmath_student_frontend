@@ -113,6 +113,8 @@ export const KEYS = {
 
   // Tutor guruhlari
   tutorGroups: 'tutorGroups',
+  mentorTutorGroups: 'mentorTutorGroups',
+  mentorTutorGroupDetail: 'mentorTutorGroupDetail',
   tutorGroupDetail: 'tutorGroupDetail',
   tutorMyStudents: 'tutorMyStudents',
   tutorGroupResults: 'tutorGroupResults',
