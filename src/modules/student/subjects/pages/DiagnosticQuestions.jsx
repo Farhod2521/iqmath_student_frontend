@@ -136,7 +136,44 @@ const DiagnosticQuestions = ({ subjectId, title, subtitle, onBack, onClose }) =>
     hideSuccessToast: true
   })
 
+  // Savolga to'liq javob berilganmi: kompozit savolda HAR BIR kichik maydon to'ldirilgan bo'lishi shart.
+  // Backend bo'sh javobni qabul qilmaydi (butun testni 400 bilan rad etadi), shuning uchun oldindan tekshiramiz.
+  const isFilled = (value) => typeof value === 'string' && value.replace(/\\Box/g, '').trim() !== ''
+
+  const isQuestionComplete = (q) => {
+    if (q.question_type === 'text') return isFilled(textAnswers[q.id])
+    if (q.question_type === 'choice') {
+      const letter = choiceAnswers[q.id]
+      return Boolean(letter && q.choices?.some((choice) => choice.letter === letter))
+    }
+    if (q.question_type === 'composite') {
+      const subs = q.sub_questions || []
+      const userSubAnswers = compositeAnswers[q.id] || {}
+      return subs.length > 0 && subs.every((sub) => isFilled(userSubAnswers[sub.id]))
+    }
+    return true
+  }
+
   const handleCheckMyResults = () => {
+    if (!testQuestions?.length || isLoadingCheck) return
+
+    const incompleteIndexes = testQuestions
+      .map((q, index) => (isQuestionComplete(q) ? null : index))
+      .filter((index) => index !== null)
+
+    if (incompleteIndexes.length > 0) {
+      // Joriy savoldan keyingi birinchi chala savolga o'tamiz (bo'lmasa — boshidan birinchisiga)
+      const target = incompleteIndexes.find((index) => index > selectedIndex) ?? incompleteIndexes[0]
+      setSelectedIndex(target)
+      toast.error(
+        `${t('questionPage.incompleteQuestion', { n: target + 1 })}\n${t('questionPage.incompleteCount', {
+          count: incompleteIndexes.length
+        })}`,
+        { id: 'diagnostic-incomplete' }
+      )
+      return
+    }
+
     const lang = i18n.language === 'uz' ? 'uz' : 'ru'
     const langAnswerKey = lang === 'uz' ? 'answer_uz' : 'answer_ru'
 
@@ -200,7 +237,10 @@ const DiagnosticQuestions = ({ subjectId, title, subtitle, onBack, onClose }) =>
           toast.success('Siz testni yakunladingiz!')
         },
         onError: (err) => {
-          toast.error("Testni to'liq bajaring!")
+          // Endi to'liqlik oldindan tekshiriladi — bu yerga faqat server/tarmoq xatolari tushadi
+          const status = err?.response?.status
+          const message = err?.response?.data?.message
+          toast.error(status === 400 && message ? message : t('questionPage.submitError'))
         }
       }
     )

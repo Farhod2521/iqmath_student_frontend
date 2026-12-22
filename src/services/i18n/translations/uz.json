@@ -2177,6 +2177,9 @@
       "awaiting": "Javob kutilmoqda"
     },
   "questionPage": {
+    "incompleteQuestion": "{{n}}-savolga to'liq javob bering. Testni to'liq bajaring!",
+    "incompleteCount": "Javobsiz savollar: {{count}} ta",
+    "submitError": "Javoblarni yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
     "back": "Orqaga",
     "questions": "Savollar",
     "filterAll": "Barchasi",

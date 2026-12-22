@@ -1299,6 +1299,9 @@
       "awaiting": "Awaiting response"
     },
   "questionPage": {
+    "incompleteQuestion": "Please fully answer question {{n}}. Complete the whole test!",
+    "incompleteCount": "Unanswered questions: {{count}}",
+    "submitError": "Could not submit answers. Check your connection and try again.",
     "back": "Back",
     "questions": "Questions",
     "filterAll": "All",
