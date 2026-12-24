@@ -29,14 +29,14 @@ export const BattleCard = ({ battle }) => {
   const hasGames = battle.matches > 0
 
   return (
-    <Card className="flex h-full flex-col p-5">
+    <Card className="flex h-full flex-col p-4">
       <CardTitle icon={<Gamepad2 size={22} />} title={t('studentProfile.battleTitle')} />
       {!hasGames ? (
         <EmptyText>{t('studentProfile.noBattle')}</EmptyText>
       ) : (
-        <div className="mt-3 flex min-h-0 flex-1 flex-col justify-center gap-3">
+        <div className="mt-3 flex min-h-0 flex-1 flex-col justify-center gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[28px] font-extrabold leading-none tracking-tight text-[#191C1D]">
+            <p className="text-2xl font-extrabold leading-none tracking-tight text-[#191C1D]">
               {battle.is_placement ? t('studentProfile.placement') : `${battle.elo} ELO`}
             </p>
             <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF6DD] px-2 py-1 text-[11px] font-bold text-[#8A5A00]">
@@ -45,14 +45,14 @@ export const BattleCard = ({ battle }) => {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <div className="relative h-[92px] w-[92px] shrink-0">
+            <div className="relative h-[78px] w-[78px] shrink-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
                     data={parts.filter((part) => part.value)}
                     dataKey="value"
-                    innerRadius={32}
-                    outerRadius={44}
+                    innerRadius={27}
+                    outerRadius={38}
                     paddingAngle={2}
                     stroke="none"
                     animationDuration={900}
@@ -362,5 +362,72 @@ export const RequestsCard = ({ reports, helpRequests }) => {
         )}
       </Card>
     </div>
+  )
+}
+
+// ================= So'nggi yutuqlar =================
+// Medal rangiga mos fon (shart turi bo'yicha)
+const RECENT_THEMES = {
+  topics_completed: '#E3ECFF',
+  correct_answers: '#D9F6EC',
+  streak_days: '#FFE6D6',
+  active_days_30: '#DBF1FD',
+  subject_mastery: '#ECE4FF',
+  diagnostics_taken: '#D8F5F6',
+  diagnostic_score: '#D8F5F6'
+}
+
+export const RecentAchievementsCard = ({ achievements, limit = 4, onOpenAll }) => {
+  const { t } = useTranslation()
+  const earned = achievements.filter((item) => item.unlocked)
+  const list = earned.slice(0, limit)
+
+  return (
+    <Card className="flex h-full flex-col p-4">
+      <CardTitle
+        icon={<Award size={22} />}
+        iconClass="text-[#7C3AED]"
+        title={t('studentProfile.recentAchievements')}
+        right={
+          achievements.length ? (
+            <button
+              type="button"
+              onClick={onOpenAll}
+              className="rounded-lg bg-[#F1E9FF] px-2.5 py-1 text-xs font-bold text-[#7C3AED] transition hover:bg-[#E6DAFF]"
+            >
+              {earned.length} / {achievements.length}
+            </button>
+          ) : null
+        }
+      />
+      {list.length === 0 ? (
+        <EmptyText>{t('studentProfile.noRecentAchievements')}</EmptyText>
+      ) : (
+        <div className="mt-2.5 flex flex-col gap-0.5">
+          {list.map((item) => (
+            <div key={item.id} className="flex items-center gap-3 rounded-xl px-1 py-1 transition hover:bg-[#F8FAFF]">
+              <span
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+                style={{ backgroundColor: RECENT_THEMES[item.condition_type] || '#FFF1D2' }}
+              >
+                {item.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.image} alt={item.title} className="h-9 w-9 object-contain drop-shadow-[0_3px_5px_rgba(15,23,42,0.18)]" />
+                ) : (
+                  <Trophy size={22} className="text-[#F59E0B]" />
+                )}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold text-[#191C1D]">{item.title}</p>
+                <p className="truncate text-xs text-[#5A6A85]">{item.description}</p>
+              </div>
+              <span className="shrink-0 text-[11px] font-medium text-[#8A94A6]">
+                {item.awarded_iso ? timeAgo(t, item.awarded_iso) : item.awarded_at}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
   )
 }

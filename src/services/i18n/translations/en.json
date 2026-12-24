@@ -1887,7 +1887,9 @@
     "viewAll": "All ({{count}})",
     "topicsMastered": "{{done}} / {{total}} topics mastered",
     "drawerBest": "Best result",
-    "close": "Close"
+    "close": "Close",
+    "recentAchievements": "Recent achievements",
+    "noRecentAchievements": "No achievements yet"
   },
   "mentorAchievements": {
     "menuLabel": "Achievements",

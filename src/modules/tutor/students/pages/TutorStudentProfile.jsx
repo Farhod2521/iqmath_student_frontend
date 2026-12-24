@@ -11,7 +11,7 @@ import KpiCards from '../components/KpiCards'
 import LessonsCard, { LessonsSummaryCard } from '../components/LessonsCard'
 import { RadarCard, WeakTopicsCard } from '../components/StrengthCards'
 import { DynamicsCard, HeatmapCard, PERIODS, WeekdayCard } from '../components/ActivityCards'
-import { AchievementsCard, BattleCard, LigaCard, RequestsCard, TimelineCard, WalletCard } from '../components/BottomCards'
+import { AchievementsCard, BattleCard, LigaCard, RecentAchievementsCard, RequestsCard, TimelineCard, WalletCard } from '../components/BottomCards'
 
 const TABS = [
   { key: 'overview', label: 'tabOverview', icon: BarChart3 },
@@ -184,6 +184,12 @@ const TutorStudentProfile = () => {
 
       {tab === 'overview' ? (
         <div className="flex flex-col gap-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-[1.3fr_1.25fr_1fr_1.1fr]">
+            {heatmap}
+            <DynamicsCard dynamics={profile.dynamics} period={period} onPeriod={setPeriod} compact />
+            {battle}
+            <RecentAchievementsCard achievements={profile.achievements} limit={3} onOpenAll={() => openTab('competitions')} />
+          </div>
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[1.45fr_1fr_1fr]">
             <div className="min-w-0 lg:col-span-2 xl:col-span-1">
               <LessonsSummaryCard
@@ -197,12 +203,6 @@ const TutorStudentProfile = () => {
             </div>
             {radar}
             <WeakTopicsCard {...weakProps} compact />
-          </div>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-[1.3fr_1.25fr_1fr_1.1fr]">
-            {heatmap}
-            {dynamics}
-            {battle}
-            <TimelineCard timeline={profile.timeline} limit={4} />
           </div>
         </div>
       ) : null}

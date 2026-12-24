@@ -59,7 +59,7 @@ export const HeatmapCard = ({ heatmap, activeDays30 }) => {
   const weekdays = [0, 1, 2, 3, 4, 5, 6].map((index) => t(`studentProfile.wd${index}`))
 
   return (
-    <Card className="flex h-full flex-col p-5">
+    <Card className="flex h-full flex-col p-4">
       <CardTitle
         icon={<CalendarDays size={22} />}
         title={t('studentProfile.heatmapTitle')}
@@ -151,7 +151,7 @@ export const PERIODS = [
   { value: 0, key: 'periodAll' }
 ]
 
-export const DynamicsCard = ({ dynamics, period, onPeriod }) => {
+export const DynamicsCard = ({ dynamics, period, onPeriod, compact = false }) => {
   const { t } = useTranslation()
 
   const data = useMemo(() => {
@@ -165,7 +165,7 @@ export const DynamicsCard = ({ dynamics, period, onPeriod }) => {
   const last = data[data.length - 1]
 
   return (
-    <Card className="flex h-full flex-col p-5">
+    <Card className="flex h-full flex-col p-4">
       <CardTitle
         icon={<LineIcon size={22} />}
         title={t('studentProfile.dynamicsTitle')}
@@ -190,7 +190,7 @@ export const DynamicsCard = ({ dynamics, period, onPeriod }) => {
       {data.length === 0 ? (
         <EmptyText>{t('studentProfile.noDynamics')}</EmptyText>
       ) : (
-        <div className="relative mt-3 h-[220px] min-h-[170px] flex-1">
+        <div className={`relative mt-3 flex-1 ${compact ? 'h-[128px] min-h-[128px]' : 'h-[220px] min-h-[170px]'}`}>
           {last ? (
             <span className="absolute right-2 top-0 z-10 rounded-md bg-[#2F6BFF] px-2 py-0.5 text-xs font-bold text-white">
               {Math.round(last.score)}%

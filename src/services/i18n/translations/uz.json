@@ -2814,7 +2814,9 @@
     "viewAll": "Barchasi ({{count}})",
     "topicsMastered": "{{done}} / {{total}} mavzu o'zlashtirilgan",
     "drawerBest": "Eng yaxshi natija",
-    "close": "Yopish"
+    "close": "Yopish",
+    "recentAchievements": "So'nggi yutuqlar",
+    "noRecentAchievements": "Hali yutuq olinmagan"
   },
   "mentorAchievements": {
     "menuLabel": "Yutuqlar",

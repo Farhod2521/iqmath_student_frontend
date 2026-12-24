@@ -1,134 +1,206 @@
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, BookOpen, CircleCheck, Clock3, Flame, Trophy } from 'lucide-react'
-import { formatDuration, Sparkline } from './ui'
+import { motion } from 'framer-motion'
+import { ArrowDown, ArrowUp, BadgeCheck, BarChart3, Clock3, Flame, Layers, Trophy } from 'lucide-react'
+import { formatDuration } from './ui'
 
-const KpiCard = ({ icon, iconClass, value, label, extra, spark, sparkColor }) => (
-  <div className="flex items-center gap-3 rounded-2xl border border-[#EEF1F6] bg-white px-4 py-3 shadow-[0_4px_20px_rgba(25,28,29,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(47,107,255,0.08)]">
-    {icon ? (
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconClass}`}>{icon}</span>
-    ) : null}
-    <div className="min-w-0 flex-1">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <p className="text-xl font-extrabold leading-tight text-[#191C1D] sm:text-2xl">{value}</p>
-        {extra}
-      </div>
-      <p className="mt-0.5 text-xs font-medium leading-snug text-[#5A6A85]">{label}</p>
+// Har bir karta o'z rangida: yuqorisi oq, pastga qarab rangli, ostida to'lqin
+const THEMES = {
+  blue: { tint: '#E3ECFF', wave: '#B9CDFF', main: '#2F6BFF' },
+  amber: { tint: '#FFF1D6', wave: '#FFD88F', main: '#F59E0B' },
+  violet: { tint: '#EEE7FF', wave: '#CDB8FF', main: '#7C3AED' },
+  green: { tint: '#DDF7E7', wave: '#A8E9C2', main: '#16A34A' },
+  orange: { tint: '#FFE8D9', wave: '#FFC59C', main: '#F97316' }
+}
+
+const Wave = ({ color }) => (
+  <svg
+    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full"
+    viewBox="0 0 300 64"
+    preserveAspectRatio="none"
+    aria-hidden
+  >
+    <path d="M0 64 L0 44 C 60 30, 110 52, 170 40 S 260 10, 300 4 L300 64 Z" fill={color} opacity="0.35" />
+    <path d="M0 64 L0 54 C 70 44, 130 60, 200 46 S 270 24, 300 20 L300 64 Z" fill={color} opacity="0.45" />
+  </svg>
+)
+
+const Shell = ({ theme, delay, children }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.35, delay }}
+    whileHover={{ y: -3 }}
+    className="relative min-h-[124px] overflow-hidden rounded-3xl border-4 border-white px-4 pb-5 pt-4 shadow-[0_8px_28px_-10px_rgba(31,41,55,0.18)] ring-1 ring-[#EEF1F6]"
+    style={{ background: `linear-gradient(170deg, #FFFFFF 0%, #FFFFFF 30%, ${theme.tint} 100%)` }}
+  >
+    <Wave color={theme.wave} />
+    <div className="relative">{children}</div>
+  </motion.div>
+)
+
+// "3D" ko'rinishdagi ikonka: rangli to'ldirish + soya
+const Icon3D = ({ icon: Icon, fill, stroke, shadow }) => (
+  <span className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+    <span className="absolute inset-1 rounded-full opacity-40 blur-md" style={{ backgroundColor: fill }} />
+    <Icon
+      size={44}
+      strokeWidth={1.8}
+      className="relative"
+      style={{ color: stroke, fill, filter: `drop-shadow(0 6px 8px ${shadow})` }}
+    />
+  </span>
+)
+
+const Bar = ({ percent, color, track }) => (
+  <div className="mt-3 h-2.5 overflow-hidden rounded-full" style={{ backgroundColor: track }}>
+    <motion.div
+      initial={{ width: 0 }}
+      animate={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+      transition={{ duration: 0.9, ease: 'easeOut' }}
+      className="h-full rounded-full"
+      style={{ background: color }}
+    />
+  </div>
+)
+
+const Text = ({ value, label, extra }) => (
+  <div className="min-w-0 flex-1">
+    <div className="flex flex-wrap items-center gap-1.5">
+      <p className="text-2xl font-extrabold leading-tight text-[#0B1B3F]">{value}</p>
+      {extra}
     </div>
-    {spark ? <Sparkline values={spark} color={sparkColor} /> : null}
+    <p className="mt-0.5 text-[13px] font-medium leading-snug text-[#374151]">{label}</p>
   </div>
 )
 
 const ProgressRing = ({ percent }) => {
-  const radius = 22
+  const radius = 23
   const circumference = 2 * Math.PI * radius
-  const offset = circumference * (1 - Math.min(100, percent) / 100)
   return (
-    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-      <svg viewBox="0 0 56 56" className="h-14 w-14 -rotate-90">
-        <circle cx="28" cy="28" r={radius} fill="none" stroke="#EAF0FF" strokeWidth="6" />
-        <circle
-          cx="28"
-          cy="28"
+    <span className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center">
+      <svg viewBox="0 0 60 60" className="h-full w-full -rotate-90">
+        <circle cx="30" cy="30" r={radius} fill="none" stroke="#DCE6FF" strokeWidth="7" />
+        <motion.circle
+          cx="30"
+          cy="30"
           r={radius}
           fill="none"
-          stroke="#2F6BFF"
-          strokeWidth="6"
+          stroke="#1F5BFF"
+          strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          className="transition-[stroke-dashoffset] duration-1000"
+          initial={{ strokeDashoffset: circumference }}
+          animate={{ strokeDashoffset: circumference * (1 - Math.min(100, percent) / 100) }}
+          transition={{ duration: 1.1, ease: 'easeOut' }}
         />
       </svg>
-      <span className="absolute text-[13px] font-extrabold text-[#191C1D]">{Math.round(percent)}%</span>
+      <span className="absolute text-sm font-extrabold text-[#0B1B3F]">{Math.round(percent)}%</span>
     </span>
   )
 }
 
-const KpiCards = ({ kpi, heatmap, dynamics }) => {
+const KpiCards = ({ kpi }) => {
   const { t } = useTranslation()
-
-  // Sparkline'lar: oxirgi 14 kunlik faollik va oxirgi natijalar
-  const lastDays = heatmap.slice(-14)
-  const activitySpark = lastDays.map((day) => day.value)
-  const topicsSpark = lastDays.map((day) => day.topics)
-  const minutesSpark = lastDays.map((day) => day.minutes)
-  const scoreSpark = dynamics.slice(-10).map((item) => item.score)
-  const masteredSpark = scoreSpark.map((score) => (score >= 80 ? 1 : 0)).reduce((acc, value) => {
-    acc.push((acc[acc.length - 1] || 0) + value)
-    return acc
-  }, [])
-
   const trend = kpi.average_trend
+  const total = kpi.total_topics || 0
+  const streakDots = 7
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
-      <div className="flex items-center gap-3 rounded-2xl border border-[#EEF1F6] bg-white px-4 py-3 shadow-[0_4px_20px_rgba(25,28,29,0.04)]">
-        <ProgressRing percent={kpi.mastery_percent} />
-        <p className="min-w-0 flex-1 text-sm font-bold leading-snug text-[#191C1D]">{t('studentProfile.kpiMastery')}</p>
-        <Sparkline values={activitySpark} color="#2F6BFF" />
-      </div>
+      {/* Umumiy o'zlashtirish */}
+      <Shell theme={THEMES.blue} delay={0}>
+        <div className="flex items-center gap-3">
+          <ProgressRing percent={kpi.mastery_percent} />
+          <p className="min-w-0 flex-1 text-[15px] font-extrabold leading-snug text-[#0B1B3F]">
+            {t('studentProfile.kpiMastery')}
+          </p>
+        </div>
+        <BarChart3 size={34} strokeWidth={2.4} className="absolute -bottom-3 right-0 text-[#7EA2FF] opacity-80" />
+      </Shell>
 
-      <KpiCard
-        icon={<Trophy size={24} />}
-        iconClass="bg-[#FFF3DD] text-[#F08A1C]"
-        value={Math.round(kpi.average_score)}
-        label={t('studentProfile.kpiAverage')}
-        extra={
-          trend !== null && trend !== undefined ? (
-            <span
-              className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
-                trend >= 0 ? 'bg-[#E3F8EE] text-[#0D9F6E]' : 'bg-[#FDECEC] text-[#DC2626]'
-              }`}
-            >
-              {trend >= 0 ? <ArrowUp size={11} /> : <ArrowDown size={11} />}
-              {Math.abs(Math.round(trend))}%
-            </span>
-          ) : null
-        }
-        spark={scoreSpark}
-        sparkColor="#0D9F6E"
-      />
+      {/* O'rtacha ball */}
+      <Shell theme={THEMES.amber} delay={0.04}>
+        <div className="flex items-center gap-3">
+          <Icon3D icon={Trophy} fill="#FFC531" stroke="#D97706" shadow="rgba(217,119,6,0.35)" />
+          <Text
+            value={Math.round(kpi.average_score)}
+            label={t('studentProfile.kpiAverage')}
+            extra={
+              trend !== null && trend !== undefined ? (
+                <span
+                  className={`inline-flex items-center gap-0.5 rounded-lg px-2 py-0.5 text-xs font-bold ${
+                    trend >= 0 ? 'bg-[#DDF7E7] text-[#15803D]' : 'bg-[#FDECEC] text-[#DC2626]'
+                  }`}
+                >
+                  {trend >= 0 ? <ArrowUp size={12} strokeWidth={3} /> : <ArrowDown size={12} strokeWidth={3} />}
+                  {Math.abs(Math.round(trend))}%
+                </span>
+              ) : null
+            }
+          />
+        </div>
+      </Shell>
 
-      <KpiCard
-        icon={<BookOpen size={24} />}
-        iconClass="bg-[#F1E9FF] text-[#7C3AED]"
-        value={
-          <>
-            {kpi.attempted_topics}
-            <span className="text-base font-bold text-[#7B8794]"> / {kpi.total_topics}</span>
-          </>
-        }
-        label={t('studentProfile.kpiTopics')}
-        spark={topicsSpark}
-        sparkColor="#7C3AED"
-      />
+      {/* Ishlangan mavzular */}
+      <Shell theme={THEMES.violet} delay={0.08}>
+        <div className="flex items-center gap-3">
+          <Icon3D icon={Layers} fill="#A78BFA" stroke="#6D28D9" shadow="rgba(109,40,217,0.35)" />
+          <Text
+            value={
+              <>
+                {kpi.attempted_topics}
+                <span className="text-lg font-bold text-[#7B8794]"> / {total}</span>
+              </>
+            }
+            label={t('studentProfile.kpiTopics')}
+          />
+        </div>
+        <Bar
+          percent={total ? (kpi.attempted_topics / total) * 100 : 0}
+          color="linear-gradient(90deg, #7C3AED, #5B21B6)"
+          track="#E4DAFF"
+        />
+      </Shell>
 
-      <KpiCard
-        icon={<CircleCheck size={24} />}
-        iconClass="bg-[#E3F8EE] text-[#0D9F6E]"
-        value={kpi.mastered_topics}
-        label={t('studentProfile.kpiMastered')}
-        spark={masteredSpark}
-        sparkColor="#0D9F6E"
-      />
+      {/* O'zlashtirilgan mavzular */}
+      <Shell theme={THEMES.green} delay={0.12}>
+        <div className="flex items-center gap-3">
+          <Icon3D icon={BadgeCheck} fill="#22C55E" stroke="#FFFFFF" shadow="rgba(22,163,74,0.4)" />
+          <Text value={kpi.mastered_topics} label={t('studentProfile.kpiMastered')} />
+        </div>
+        <Bar
+          percent={kpi.attempted_topics ? (kpi.mastered_topics / kpi.attempted_topics) * 100 : 0}
+          color="linear-gradient(90deg, #22C55E, #16A34A)"
+          track="#CDEFD9"
+        />
+      </Shell>
 
-      <KpiCard
-        icon={<Flame size={24} />}
-        iconClass="bg-[#FFF3DD] text-[#F08A1C]"
-        value={t('studentProfile.days', { count: kpi.streak_days })}
-        label={t('studentProfile.kpiStreak')}
-        spark={activitySpark}
-        sparkColor="#F08A1C"
-      />
+      {/* Ketma-ket faollik */}
+      <Shell theme={THEMES.orange} delay={0.16}>
+        <div className="flex items-center gap-3">
+          <Icon3D icon={Flame} fill="#FB923C" stroke="#EA580C" shadow="rgba(234,88,12,0.4)" />
+          <Text value={t('studentProfile.days', { count: kpi.streak_days })} label={t('studentProfile.kpiStreak')} />
+        </div>
+        <div className="mt-3 flex gap-1.5">
+          {Array.from({ length: streakDots }).map((_, index) => (
+            <motion.span
+              key={index}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.3 + index * 0.05 }}
+              className={`h-4 w-4 rounded-[5px] ${index < Math.min(kpi.streak_days, streakDots) ? 'bg-gradient-to-br from-[#FB923C] to-[#EA580C]' : 'bg-[#FFDCC4]'}`}
+            />
+          ))}
+        </div>
+      </Shell>
 
-      <KpiCard
-        icon={<Clock3 size={24} />}
-        iconClass="bg-[#F1E9FF] text-[#7C3AED]"
-        value={formatDuration(t, kpi.total_duration_seconds)}
-        label={t('studentProfile.kpiTime')}
-        spark={minutesSpark}
-        sparkColor="#7C3AED"
-      />
+      {/* Sarflangan vaqt */}
+      <Shell theme={THEMES.violet} delay={0.2}>
+        <div className="flex items-center gap-3">
+          <Icon3D icon={Clock3} fill="#8B5CF6" stroke="#FFFFFF" shadow="rgba(124,58,237,0.4)" />
+          <Text value={formatDuration(t, kpi.total_duration_seconds)} label={t('studentProfile.kpiTime')} />
+        </div>
+      </Shell>
     </div>
   )
 }

@@ -2726,7 +2726,9 @@
     "viewAll": "Все ({{count}})",
     "topicsMastered": "Освоено тем: {{done}} / {{total}}",
     "drawerBest": "Лучший результат",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "recentAchievements": "Последние достижения",
+    "noRecentAchievements": "Достижений пока нет"
   },
   "mentorAchievements": {
     "menuLabel": "Достижения",
