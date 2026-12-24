@@ -1,6 +1,17 @@
+import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { ArrowRightLeft, Check, UserMinus, UserPlus } from 'lucide-react'
 import { avatarColor, formatPhone, initialsOf } from '../utils'
+
+// profileHref berilsa ism profil sahifasiga havola bo'ladi
+const NameWrapper = ({ href, children }) =>
+  href ? (
+    <Link href={href} className="group/name flex items-center gap-2.5">
+      {children}
+    </Link>
+  ) : (
+    <div className="flex items-center gap-2.5">{children}</div>
+  )
 
 const GroupStudentsTable = ({
   students,
@@ -10,7 +21,8 @@ const GroupStudentsTable = ({
   onToggleAll,
   onMove,
   onRemove,
-  onAdd
+  onAdd,
+  profileHref
 }) => {
   const { t } = useTranslation()
   const allSelected = students.length > 0 && students.every((student) => selectedIds.includes(student.id))
@@ -86,17 +98,17 @@ const GroupStudentsTable = ({
                   </button>
                 </td>
                 <td className="py-2.5">
-                  <div className="flex items-center gap-2.5">
+                  <NameWrapper href={profileHref ? profileHref(student) : null}>
                     <span
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
                       style={{ backgroundColor: avatarColor(index) }}
                     >
                       {initialsOf(student.full_name)}
                     </span>
-                    <span className="truncate text-sm font-semibold text-[#191C1D]">
+                    <span className="truncate text-sm font-semibold text-[#191C1D] transition group-hover/name:text-[#2F6BFF] group-hover/name:underline">
                       {student.full_name || '-'}
                     </span>
-                  </div>
+                  </NameWrapper>
                 </td>
                 <td className="py-2.5 text-sm text-[#5A6A85]">{student.identification || '-'}</td>
                 <td className="py-2.5 text-sm text-[#5A6A85]">{formatPhone(student.phone) || '-'}</td>

@@ -165,6 +165,7 @@ export const URLS = {
 
   // Tutor guruhga taklif oqimi (telefon/ID orqali qidirib taklif yuborish)
   tutorStudentSearch: '/api/v1/tutor/tutor/students/search/',
+  tutorStudentOverview: (id) => `/api/v1/tutor/tutor/students/${id}/overview/`,
   tutorInvitationCancel: '/api/v1/tutor/tutor/invitations/',
   studentMyInvitations: '/api/v1/tutor/student/my-invitations/',
 

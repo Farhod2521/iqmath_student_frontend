@@ -261,6 +261,7 @@ const TutorGroupDetail = () => {
 
       <div className="rounded-2xl border border-[#F0F0F0] bg-white p-4 shadow-sm sm:p-5">
         <GroupStudentsTable
+          profileHref={(student) => `/dashboard/tutor/students/${student.id}`}
           students={students}
           isLoading={isLoading}
           selectedIds={selectedIds}
