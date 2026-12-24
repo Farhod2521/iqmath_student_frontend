@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BookOpen, ChevronDown, ChevronRight, Search } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Search } from 'lucide-react'
 import { Card, CardTitle, EmptyText, STATUS_STYLES, StatusBadge, percentBadgeClass, scoreColor } from './ui'
 import TopicDrawer from './TopicDrawer'
 
@@ -16,7 +16,10 @@ const ChapterRow = ({ chapter, isOpen, onToggle, onTopic, filterTopics }) => {
   const topics = filterTopics(chapter.topics)
 
   return (
-    <div className={`overflow-hidden rounded-xl border ${isOpen ? 'border-[#DCE6FF]' : 'border-[#EEF1F6]'}`}>
+    <div
+      id={`chapter-${chapter.id}`}
+      className={`scroll-mt-24 overflow-hidden rounded-xl border ${isOpen ? 'border-[#DCE6FF]' : 'border-[#EEF1F6]'}`}
+    >
       <button
         type="button"
         onClick={onToggle}
@@ -103,20 +106,32 @@ const ChapterRow = ({ chapter, isOpen, onToggle, onTopic, filterTopics }) => {
   )
 }
 
-const LessonsCard = ({ subjects, expanded = false }) => {
+const findChapterSubject = (subjects, chapterId) =>
+  subjects.find((item) => item.chapters.some((chapter) => chapter.id === chapterId))
+
+// To'liq ko'rinish ("Darsliklar" tabi): boblar → mavzular jadvali
+const LessonsCard = ({ subjects, focusChapterId = null }) => {
   const { t } = useTranslation()
-  const [subjectId, setSubjectId] = useState(subjects[0]?.id)
+  const [subjectId, setSubjectId] = useState(
+    (focusChapterId && findChapterSubject(subjects, focusChapterId)?.id) || subjects[0]?.id
+  )
   const [statusFilter, setStatusFilter] = useState('all')
   const [search, setSearch] = useState('')
   const subject = subjects.find((item) => item.id === subjectId) || subjects[0]
 
-  // Birinchi ishlangan bob ochiq turadi
+  // Tanlangan (yoki birinchi ishlangan) bob ochiq turadi
   const firstActive = useMemo(
     () => subject?.chapters.find((chapter) => chapter.attempted_topics > 0)?.id ?? subject?.chapters[0]?.id,
     [subject]
   )
-  const [openIds, setOpenIds] = useState(null)
+  const [openIds, setOpenIds] = useState(focusChapterId ? [focusChapterId] : null)
   const opened = openIds ?? (firstActive ? [firstActive] : [])
+
+  useEffect(() => {
+    if (!focusChapterId) return
+    const node = document.getElementById(`chapter-${focusChapterId}`)
+    if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [focusChapterId])
   const [activeTopic, setActiveTopic] = useState(null)
 
   const toggle = (id) =>
@@ -134,7 +149,6 @@ const LessonsCard = ({ subjects, expanded = false }) => {
   const chapters = subject
     ? subject.chapters.filter((chapter) => (search || statusFilter !== 'all' ? filterTopics(chapter.topics).length : true))
     : []
-  const visibleChapters = expanded ? chapters : chapters.slice(0, 6)
 
   return (
     <Card className="p-5">
@@ -192,7 +206,7 @@ const LessonsCard = ({ subjects, expanded = false }) => {
           </div>
 
           <div className="mt-3 flex flex-col gap-2">
-            {visibleChapters.map((chapter) => (
+            {chapters.map((chapter) => (
               <ChapterRow
                 key={chapter.id}
                 chapter={chapter}
@@ -213,3 +227,74 @@ const LessonsCard = ({ subjects, expanded = false }) => {
 }
 
 export default LessonsCard
+
+// Ixcham ko'rinish ("Umumiy" tabi): faqat boblar va foizlar. Bob bosilsa — batafsil tab ochiladi
+export const LessonsSummaryCard = ({ subjects, onOpenChapter, onOpenAll, limit = 5 }) => {
+  const { t } = useTranslation()
+  const subject = subjects.find((item) => item.is_main) || subjects[0]
+  const chapters = subject ? subject.chapters : []
+  const visible = chapters.slice(0, limit)
+
+  return (
+    <Card className="flex h-full flex-col p-5">
+      <CardTitle
+        icon={<BookOpen size={22} />}
+        title={t('studentProfile.lessonsTitle')}
+        right={
+          chapters.length ? (
+            <button
+              type="button"
+              onClick={onOpenAll}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EAF0FF] px-2.5 py-1.5 text-xs font-bold text-[#2F6BFF] transition hover:bg-[#DCE6FF]"
+            >
+              {t('studentProfile.viewAll', { count: chapters.length })}
+              <ArrowRight size={14} />
+            </button>
+          ) : null
+        }
+      />
+
+      {!subject ? (
+        <EmptyText>{t('studentProfile.noLessons')}</EmptyText>
+      ) : (
+        <>
+          <p className="mt-1 text-xs font-medium text-[#7B8794]">
+            {subject.label} · {t('studentProfile.topicsMastered', { done: subject.mastered_topics, total: subject.total_topics })}
+          </p>
+          <div className="mt-3 flex flex-col gap-1.5">
+            {visible.map((chapter) => (
+              <button
+                key={chapter.id}
+                type="button"
+                onClick={() => onOpenChapter(chapter.id)}
+                className="group flex h-11 w-full shrink-0 items-center gap-3 rounded-xl border border-[#EEF1F6] px-3 text-left transition hover:border-[#C9D5F5] hover:bg-[#F8FAFF]"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F1F4FA] text-xs font-bold text-[#5A6A85] group-hover:bg-[#EAF0FF] group-hover:text-[#2F6BFF]">
+                  {chapter.order}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold text-[#191C1D]">{chapter.name}</span>
+                  <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-[#E9EDF5]">
+                    <motion.span
+                      initial={{ width: 0 }}
+                      animate={{ width: `${Math.min(100, chapter.percent)}%` }}
+                      transition={{ duration: 0.8, ease: 'easeOut' }}
+                      className={`block h-full rounded-full ${barColor(chapter.percent)}`}
+                    />
+                  </span>
+                </span>
+                <span className="hidden shrink-0 text-[11px] font-medium text-[#8A94A6] sm:block">
+                  {chapter.mastered_topics}/{chapter.total_topics}
+                </span>
+                <span className={`w-12 shrink-0 rounded-lg py-0.5 text-center text-xs font-bold ${percentBadgeClass(chapter.percent)}`}>
+                  {Math.round(chapter.percent)}%
+                </span>
+                <ChevronRight size={16} className="shrink-0 text-[#C2C9D6] group-hover:text-[#2F6BFF]" />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </Card>
+  )
+}

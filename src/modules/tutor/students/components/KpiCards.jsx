@@ -3,9 +3,9 @@ import { ArrowDown, ArrowUp, BookOpen, CircleCheck, Clock3, Flame, Trophy } from
 import { formatDuration, Sparkline } from './ui'
 
 const KpiCard = ({ icon, iconClass, value, label, extra, spark, sparkColor }) => (
-  <div className="flex items-center gap-3 rounded-2xl border border-[#EEF1F6] bg-white p-4 shadow-[0_4px_20px_rgba(25,28,29,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(47,107,255,0.08)]">
+  <div className="flex items-center gap-3 rounded-2xl border border-[#EEF1F6] bg-white px-4 py-3 shadow-[0_4px_20px_rgba(25,28,29,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(47,107,255,0.08)]">
     {icon ? (
-      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconClass}`}>{icon}</span>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconClass}`}>{icon}</span>
     ) : null}
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -62,7 +62,7 @@ const KpiCards = ({ kpi, heatmap, dynamics }) => {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
-      <div className="flex items-center gap-3 rounded-2xl border border-[#EEF1F6] bg-white p-4 shadow-[0_4px_20px_rgba(25,28,29,0.04)]">
+      <div className="flex items-center gap-3 rounded-2xl border border-[#EEF1F6] bg-white px-4 py-3 shadow-[0_4px_20px_rgba(25,28,29,0.04)]">
         <ProgressRing percent={kpi.mastery_percent} />
         <p className="min-w-0 flex-1 text-sm font-bold leading-snug text-[#191C1D]">{t('studentProfile.kpiMastery')}</p>
         <Sparkline values={activitySpark} color="#2F6BFF" />

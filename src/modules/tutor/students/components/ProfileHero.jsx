@@ -3,7 +3,6 @@ import { useRouter } from 'next/router'
 import { useTranslation } from 'react-i18next'
 import toast from 'react-hot-toast'
 import { Copy, FileText, GraduationCap, MapPin, MessageSquare, MoreHorizontal, Phone, School, Users, Users2 } from 'lucide-react'
-import GroupsHeroIllustration from '@/modules/tutor/groups/components/GroupsHeroIllustration'
 import { formatPhone, initialsOf } from '@/modules/tutor/groups/utils'
 import { timeAgo } from './ui'
 
@@ -50,18 +49,18 @@ const ProfileHero = ({ student }) => {
   const location = [student.region, student.districts].filter(Boolean).join(', ')
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#E3EAFB] bg-gradient-to-r from-[#EEF3FF] via-[#F5F8FF] to-[#EAF0FF] p-5 shadow-[0_4px_20px_rgba(47,107,255,0.06)] sm:p-6">
+    <div className="relative overflow-hidden rounded-2xl border border-[#E3EAFB] bg-gradient-to-r from-[#EEF3FF] via-[#F5F8FF] to-[#EAF0FF] p-4 shadow-[0_4px_20px_rgba(47,107,255,0.06)] sm:px-5">
       <span className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/60 blur-2xl" />
 
-      <div className="relative flex flex-col gap-5 xl:flex-row xl:items-center">
+      <div className="relative flex flex-col gap-4 xl:flex-row xl:items-center">
         <div className="flex min-w-0 flex-1 items-start gap-4 sm:gap-5">
-          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4F86FF] to-[#1F4FE0] text-2xl font-extrabold text-white shadow-[0_10px_24px_rgba(47,107,255,0.35)] sm:h-24 sm:w-24 sm:text-3xl">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4F86FF] to-[#1F4FE0] text-xl font-extrabold text-white shadow-[0_10px_24px_rgba(47,107,255,0.35)] sm:h-[72px] sm:w-[72px] sm:text-2xl">
             {initialsOf(student.full_name)}
           </span>
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="truncate text-2xl font-extrabold tracking-tight text-[#191C1D] sm:text-[32px]">
+              <h1 className="truncate text-xl font-extrabold tracking-tight text-[#191C1D] sm:text-[26px]">
                 {student.full_name}
               </h1>
               {student.is_active_today ? (
@@ -77,7 +76,7 @@ const ProfileHero = ({ student }) => {
               ) : null}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-1.5">
               <Chip icon={<Copy size={13} />} onClick={copyId}>
                 ID {student.identification}
               </Chip>
@@ -101,7 +100,14 @@ const ProfileHero = ({ student }) => {
           </div>
         </div>
 
-        <GroupsHeroIllustration className="pointer-events-none -my-6 hidden h-32 w-auto shrink-0 drop-shadow-[0_12px_20px_rgba(31,79,224,0.15)] 2xl:block" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/graduation-books.webp"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none -my-4 hidden h-28 w-auto shrink-0 select-none object-contain drop-shadow-[0_12px_20px_rgba(31,79,224,0.18)] 2xl:block"
+        />
 
         <div className="relative flex flex-wrap items-center gap-2.5 print:hidden">
           <button

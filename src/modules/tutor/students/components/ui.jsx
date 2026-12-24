@@ -5,14 +5,14 @@ import { AlertTriangle, CircleCheck, Hourglass, Lock } from 'lucide-react'
 
 export const Card = ({ className = '', children }) => (
   <div
-    className={`relative rounded-2xl border border-[#EEF1F6] bg-white shadow-[0_4px_20px_rgba(25,28,29,0.04)] ${className}`}
+    className={`relative min-w-0 rounded-2xl border border-[#EEF1F6] bg-white shadow-[0_4px_20px_rgba(25,28,29,0.04)] ${className}`}
   >
     {children}
   </div>
 )
 
 export const CardTitle = ({ icon, iconClass = 'text-[#2F6BFF]', title, sub, right }) => (
-  <div className="flex items-center justify-between gap-3">
+  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
     <div className="flex min-w-0 items-center gap-2.5">
       <span className={`shrink-0 ${iconClass}`}>{icon}</span>
       <h3 className="truncate text-base font-extrabold text-[#191C1D] sm:text-lg">

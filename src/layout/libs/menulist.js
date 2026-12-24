@@ -11,7 +11,7 @@ import { LuUsers } from 'react-icons/lu'
 import { LuShoppingBag } from 'react-icons/lu'
 import { HiChatBubbleLeftRight } from 'react-icons/hi2'
 import { RiCoupon5Line } from 'react-icons/ri'
-import { BarChart3, Crown, Swords, Trophy, History, Gift, ClipboardList, Medal, Users, SlidersHorizontal } from 'lucide-react'
+import { Award, BarChart3, Crown, Swords, Trophy, History, Gift, ClipboardList, Medal, Users, SlidersHorizontal } from 'lucide-react'
 import { MdOutlinePayments, MdWarning } from 'react-icons/md'
 import { FaAddressBook, FaDollarSign, FaTag } from 'react-icons/fa'
 import ProductsIcon from '@/components/icons/products'
@@ -173,6 +173,20 @@ export const getMenuItems = (t) => [
     ),
     disabled: false,
     roles: [RolesList.STUDENT, RolesList.SUPERADMIN],
+    type: MenuType.LINK
+  },
+  {
+    key: 'student-achievements',
+    path: '/dashboard/student/achievements',
+    label: t('studentAchievements.menuLabel'),
+    icon: (isActive) => (
+      <Award
+        className={isActive ? 'text-white' : 'text-[#5d87ff] group-hover:text-white transition-colors duration-300'}
+        size={26}
+      />
+    ),
+    disabled: false,
+    roles: [RolesList.STUDENT],
     type: MenuType.LINK
   },
   {
@@ -468,6 +482,19 @@ export const getMenuItems = (t) => [
       />
     ),
     roles: [RolesList.TEACHER],
+    type: MenuType.LINK
+  },
+  {
+    key: 'teacher-achievements',
+    path: '/dashboard/teacher/achievements',
+    label: t('mentorAchievements.menuLabel'),
+    icon: (isActive) => (
+      <Medal
+        className={isActive ? 'text-white' : 'text-[#5d87ff] group-hover:text-white transition-colors duration-300'}
+        size={26}
+      />
+    ),
+    roles: [RolesList.TEACHER, RolesList.SUPERADMIN],
     type: MenuType.LINK
   },
   {

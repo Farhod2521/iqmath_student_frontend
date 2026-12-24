@@ -34,57 +34,57 @@ export const BattleCard = ({ battle }) => {
       {!hasGames ? (
         <EmptyText>{t('studentProfile.noBattle')}</EmptyText>
       ) : (
-        <div className="mt-3 flex flex-1 flex-wrap items-center gap-4">
-          <div className="min-w-[130px]">
-            <p className="text-3xl font-extrabold tracking-tight text-[#191C1D]">
+        <div className="mt-3 flex min-h-0 flex-1 flex-col justify-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-[28px] font-extrabold leading-none tracking-tight text-[#191C1D]">
               {battle.is_placement ? t('studentProfile.placement') : `${battle.elo} ELO`}
             </p>
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#FFF6DD] px-2.5 py-1.5 text-xs font-bold text-[#8A5A00]">
-              <Trophy size={14} className="text-[#F5A70B]" />
+            <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF6DD] px-2 py-1 text-[11px] font-bold text-[#8A5A00]">
+              <Trophy size={13} className="text-[#F5A70B]" />
               {t('studentProfile.best', { elo: battle.best_elo })}
             </span>
-            {battle.win_streak ? (
-              <p className="mt-2 text-xs font-medium text-[#7B8794]">
-                {t('studentProfile.winStreak', { count: battle.win_streak })}
-              </p>
-            ) : null}
           </div>
-          <div className="relative h-[104px] w-[104px] shrink-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={parts.filter((part) => part.value)}
-                  dataKey="value"
-                  innerRadius={36}
-                  outerRadius={50}
-                  paddingAngle={2}
-                  stroke="none"
-                  animationDuration={900}
-                >
-                  {parts
-                    .filter((part) => part.value)
-                    .map((part) => (
-                      <Cell key={part.key} fill={part.color} />
-                    ))}
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-xl font-extrabold text-[#191C1D]">{battle.matches}</span>
-              <span className="text-[11px] text-[#7B8794]">{t('studentProfile.games')}</span>
+          <div className="flex items-center gap-4">
+            <div className="relative h-[92px] w-[92px] shrink-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={parts.filter((part) => part.value)}
+                    dataKey="value"
+                    innerRadius={32}
+                    outerRadius={44}
+                    paddingAngle={2}
+                    stroke="none"
+                    animationDuration={900}
+                  >
+                    {parts
+                      .filter((part) => part.value)
+                      .map((part) => (
+                        <Cell key={part.key} fill={part.color} />
+                      ))}
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-lg font-extrabold leading-tight text-[#191C1D]">{battle.matches}</span>
+                <span className="text-[10px] text-[#7B8794]">{t('studentProfile.games')}</span>
+              </div>
             </div>
+            <ul className="flex min-w-0 flex-1 flex-col gap-1.5">
+              {parts.map((part) => (
+                <li key={part.key} className="flex items-center justify-between gap-2 text-[13px]">
+                  <span className="flex min-w-0 items-center gap-2 truncate text-[#374151]">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: part.color }} />
+                    {t(`studentProfile.${part.key}`)}
+                  </span>
+                  <span className="font-bold text-[#191C1D]">{part.value}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="flex min-w-[120px] flex-1 flex-col gap-1.5">
-            {parts.map((part) => (
-              <li key={part.key} className="flex items-center justify-between gap-3 text-sm">
-                <span className="flex items-center gap-2 text-[#374151]">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: part.color }} />
-                  {t(`studentProfile.${part.key}`)}
-                </span>
-                <span className="font-bold text-[#191C1D]">{part.value}</span>
-              </li>
-            ))}
-          </ul>
+          {battle.win_streak ? (
+            <p className="text-xs font-medium text-[#7B8794]">{t('studentProfile.winStreak', { count: battle.win_streak })}</p>
+          ) : null}
         </div>
       )}
     </Card>
@@ -190,18 +190,22 @@ export const TimelineCard = ({ timeline, limit = 5 }) => {
       {items.length === 0 ? (
         <EmptyText>{t('studentProfile.noTimeline')}</EmptyText>
       ) : (
-        <ol className="relative mt-4 flex flex-col gap-3.5 before:absolute before:bottom-3 before:left-[5px] before:top-3 before:w-px before:bg-[#E3E7EE]">
+        <ol className="relative mt-3 flex flex-col gap-2.5 before:absolute before:bottom-3 before:left-[5px] before:top-3 before:w-px before:bg-[#E3E7EE]">
           {items.map((item, index) => {
             const style = TIMELINE_STYLES[item.type] || TIMELINE_STYLES.topic
             const Icon = style.icon
             return (
-              <li key={`${item.type}-${item.at}-${index}`} className="relative flex items-center gap-3">
+              <li key={`${item.type}-${item.at}-${index}`} className="relative flex items-center gap-2.5">
                 <span className={`relative z-10 h-[11px] w-[11px] shrink-0 rounded-full ring-4 ring-white ${style.dot}`} />
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${style.className}`}>
                   <Icon size={16} />
                 </span>
-                <p className="min-w-0 flex-1 text-sm font-medium leading-snug text-[#191C1D]">{timelineText(t, item)}</p>
-                <span className="shrink-0 whitespace-nowrap text-xs text-[#7B8794]">{timeAgo(t, item.at)}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium text-[#191C1D]" title={timelineText(t, item)}>
+                    {timelineText(t, item)}
+                  </p>
+                  <p className="text-[11px] text-[#8A94A6]">{timeAgo(t, item.at)}</p>
+                </div>
               </li>
             )
           })}

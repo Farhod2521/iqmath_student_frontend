@@ -9,7 +9,6 @@ import { URLS } from '@/constants/url'
 import GroupCard from '../components/GroupCard'
 import GroupFormModal from '../components/GroupFormModal'
 import ConfirmModal from '../components/ConfirmModal'
-import GroupsHeroIllustration from '../components/GroupsHeroIllustration'
 import useGroupMutation from '../useGroupMutation'
 
 const StatTile = ({ icon, iconClass, glowColor, value, label, watermark }) => (
@@ -175,7 +174,14 @@ const TutorGroups = () => {
           </h1>
           <p className="mt-2 text-sm text-[#5A6A85] sm:text-lg">{t('tutorGroups.subtitle')}</p>
         </div>
-        <GroupsHeroIllustration className="-mb-6 hidden h-40 w-auto shrink-0 drop-shadow-[0_12px_20px_rgba(31,79,224,0.15)] md:block lg:mr-12 lg:h-44" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/graduation-books.webp"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none -mb-4 hidden h-40 w-auto shrink-0 select-none object-contain drop-shadow-[0_16px_24px_rgba(31,79,224,0.18)] md:block lg:mr-12 lg:h-48"
+        />
       </div>
 
       {/* Statistika */}

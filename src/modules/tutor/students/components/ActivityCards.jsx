@@ -51,7 +51,9 @@ export const HeatmapCard = ({ heatmap, activeDays30 }) => {
         lastMonth = month
       }
     })
-    return { weeks: result, months: monthLabels, max: Math.max(1, ...heatmap.map((day) => day.value)) }
+    // Bir-biriga juda yaqin oy nomlari ustma-ust tushmasin (qisqa boshlang'ich oy tashlanadi)
+    const spaced = monthLabels.filter((label, i) => !monthLabels[i + 1] || monthLabels[i + 1].index - label.index >= 3)
+    return { weeks: result, months: spaced, max: Math.max(1, ...heatmap.map((day) => day.value)) }
   }, [heatmap])
 
   const weekdays = [0, 1, 2, 3, 4, 5, 6].map((index) => t(`studentProfile.wd${index}`))
@@ -73,52 +75,51 @@ export const HeatmapCard = ({ heatmap, activeDays30 }) => {
         }
       />
 
-      <div ref={boxRef} className="relative mt-4">
-        <div className="overflow-x-auto pb-1">
-        <div className="inline-flex min-w-full flex-col">
-          <div className="ml-8 flex h-4 gap-[3px] text-[11px] text-[#5A6A85]">
-            {weeks.map((_, index) => {
-              const label = months.find((item) => item.index === index)
-              return (
-                <span key={index} className="relative w-[14px] shrink-0">
-                  {label ? (
-                    <span className="absolute left-0 whitespace-nowrap">{t(`studentProfile.m${label.month}`)}</span>
-                  ) : null}
-                </span>
-              )
-            })}
-          </div>
-          <div className="mt-1 flex gap-[3px]">
-            <div className="mr-1 flex w-7 flex-col gap-[3px] text-[10px] text-[#5A6A85]">
-              {weekdays.map((day) => (
-                <span key={day} className="flex h-[14px] items-center">
-                  {day}
-                </span>
-              ))}
-            </div>
-            {weeks.map((days, weekIndex) => (
-              <div key={weekIndex} className="flex flex-col gap-[3px]">
-                {days.map((day, dayIndex) =>
-                  day ? (
-                    <span
-                      key={day.date}
-                      onMouseEnter={(event) => {
-                        const box = event.currentTarget.getBoundingClientRect()
-                        const parent = boxRef.current.getBoundingClientRect()
-                        setHovered({ day, x: box.left - parent.left + 7, y: box.top - parent.top })
-                      }}
-                      onMouseLeave={() => setHovered(null)}
-                      className="h-[14px] w-[14px] cursor-pointer rounded-[3px] transition hover:ring-2 hover:ring-[#191C1D]/40"
-                      style={{ backgroundColor: HEAT_COLORS[levelFor(day.value, max)] }}
-                    />
-                  ) : (
-                    <span key={`empty-${dayIndex}`} className="h-[14px] w-[14px]" />
-                  )
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+      <div ref={boxRef} className="relative mt-3 flex min-h-0 flex-1 items-center">
+        {/* Kataklar ustun kengligiga moslashadi — gorizontal scroll kerak emas */}
+        <div
+          className="grid w-full max-w-[560px] gap-[3px]"
+          style={{ gridTemplateColumns: `26px repeat(${weeks.length}, minmax(0, 1fr))` }}
+        >
+          {months.map((label) => (
+            <span
+              key={`m-${label.index}`}
+              className="truncate whitespace-nowrap text-[10px] text-[#5A6A85]"
+              style={{ gridColumn: `${label.index + 2} / span 4`, gridRow: 1 }}
+            >
+              {t(`studentProfile.m${label.month}`)}
+            </span>
+          ))}
+          {weekdays.map((day, index) => (
+            <span
+              key={day}
+              className="flex items-center text-[10px] leading-none text-[#5A6A85]"
+              style={{ gridColumn: 1, gridRow: index + 2 }}
+            >
+              {day}
+            </span>
+          ))}
+          {weeks.map((days, weekIndex) =>
+            days.map((day, dayIndex) =>
+              day ? (
+                <span
+                  key={day.date}
+                  onMouseEnter={(event) => {
+                    const box = event.currentTarget.getBoundingClientRect()
+                    const parent = boxRef.current.getBoundingClientRect()
+                    setHovered({ day, x: box.left - parent.left + box.width / 2, y: box.top - parent.top })
+                  }}
+                  onMouseLeave={() => setHovered(null)}
+                  className="aspect-square w-full cursor-pointer rounded-[3px] transition hover:ring-2 hover:ring-[#191C1D]/40"
+                  style={{
+                    gridColumn: weekIndex + 2,
+                    gridRow: dayIndex + 2,
+                    backgroundColor: HEAT_COLORS[levelFor(day.value, max)]
+                  }}
+                />
+              ) : null
+            )
+          )}
         </div>
 
         {hovered ? (
@@ -136,7 +137,7 @@ export const HeatmapCard = ({ heatmap, activeDays30 }) => {
         ) : null}
       </div>
 
-      <p className="mt-3 text-xs font-medium text-[#7B8794]">
+      <p className="mt-2 text-xs font-medium text-[#7B8794]">
         {t('studentProfile.activeDays30', { count: activeDays30 })}
       </p>
     </Card>
@@ -175,7 +176,7 @@ export const DynamicsCard = ({ dynamics, period, onPeriod }) => {
                 key={item.value}
                 type="button"
                 onClick={() => onPeriod(item.value)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                className={`whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold transition ${
                   period === item.value ? 'bg-[#2F6BFF] text-white' : 'text-[#5A6A85] hover:bg-[#F1F4FA]'
                 }`}
               >
@@ -189,7 +190,7 @@ export const DynamicsCard = ({ dynamics, period, onPeriod }) => {
       {data.length === 0 ? (
         <EmptyText>{t('studentProfile.noDynamics')}</EmptyText>
       ) : (
-        <div className="relative mt-4 h-[220px] flex-1">
+        <div className="relative mt-3 h-[220px] min-h-[170px] flex-1">
           {last ? (
             <span className="absolute right-2 top-0 z-10 rounded-md bg-[#2F6BFF] px-2 py-0.5 text-xs font-bold text-white">
               {Math.round(last.score)}%

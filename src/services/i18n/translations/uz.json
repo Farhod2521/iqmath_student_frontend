@@ -334,7 +334,6 @@
   "topicName": "Mavzu nomi",
   "deleteTopic": "Mavzuni o'chirish",
   "editTopic": "Mavzuni o'zgartirish",
-
   "createTopic": "Mavzu yaratish",
   "videoLink": "Video link",
   "enterVideoLinkName": "Video linkni nomini kiriting",
@@ -879,7 +878,6 @@
   "loadingStudents": "O'quvchilar yuklanmoqda",
   "noStudentsFound": "O'quvchilar topilmadi",
   "noClass": "Sinf yo'q",
-
   "myChildren": "Farzandlarim",
   "childrenActivity": "Farzandlar faoliyati",
   "childrenResults": "Farzandlar natijalari",
@@ -1621,7 +1619,6 @@
     "badge": "🎓 Buyuk Olimlar",
     "title": "Matematika tarixidagi ulug‘ shaxslar",
     "subtitle": "O‘rta Osiyo va dunyo matematikasiga katta hissa qo‘shgan buyuk olimlar",
-
     "more": "Batafsil ma'lumot",
     "modalTitle": "To‘liq ma'lumot",
     "periodLabel": "Yashagan davri:",
@@ -1665,7 +1662,10 @@
     "title": "Matematika sayohatingizni bugun boshlang!",
     "description": "Minglab talabalar bilan birga IQmath platformasida o'z bilimlaringizni yangi bosqichga olib chiqing",
     "button": "Ro'yxatdan o'tish",
-    "features": ["Kredit karta talab qilinmaydi", "Har qanday vaqtda bekor qilish mumkin"]
+    "features": [
+      "Kredit karta talab qilinmaydi",
+      "Har qanday vaqtda bekor qilish mumkin"
+    ]
   },
   "footer": {
     "brandDescription": "IQmath - matematikani samarali o'rganish uchun innovatsion elektron platforma. Zamonaviy ta'lim texnologiyalari bilan bilimingizni yangi bosqichga olib chiqing.",
@@ -1713,7 +1713,6 @@
       "error_closing_chat": "Chat yopilishida xatolik",
       "rate_chat_session": "Chat sessiyasini baholang",
       "very_poor": "Juda yomon",
-
       "poor": "Yomon",
       "average": "O'rtacha",
       "good": "Yaxshi",
@@ -1828,7 +1827,6 @@
   "week": "Haftalik",
   "total": "Jami",
   "infoDetails": "Ma'lumotlar",
-
   "library": {
     "myBooks": "Mening kitoblarim",
     "page_title": "Kutubxona",
@@ -1839,14 +1837,12 @@
     "bookType": "Kitob turi",
     "extraTime": "Qo'shilgan vaqt",
     "publishDate": "Nashr sanasi",
-
     "stats": {
       "total": "Jami kitoblar",
       "active": "Faol",
       "inactive": "Faol emas",
       "free": "Bepul"
     },
-
     "filter": {
       "title": "Filterlar",
       "clear": "Tozalash",
@@ -1860,20 +1856,17 @@
       "loading": "Yuklanmoqda...",
       "active_filters": "Faol filterlar"
     },
-
     "status": {
       "active": "Faol",
       "inactive": "Faol emas",
       "draft": "Qoralama"
     },
-
     "audience": {
       "both": "O'quvchilar va  O'qituvchilar uchun",
       "student": "O'quvchilar uchun",
       "teacher": "O'qituvchilar uchun",
       "general": "Umumiy"
     },
-
     "card": {
       "free": "Bepul",
       "currency": "so'm",
@@ -1892,14 +1885,12 @@
       "digital_pdf": "Elektron kitob (PDF yuklanadi)",
       "purchased": "Sotib olingan"
     },
-
     "empty": {
       "subtitle": "Muqova mavjud emas",
       "descriptionNo": "Tavsif mavjud emas",
       "title": "Kitob topilmadi",
       "description": "Filterlarni o'zgartirib ko'ring"
     },
-
     "results": {
       "count": "ta kitob topildi",
       "updating": "Yangilanmoqda..."
@@ -1994,7 +1985,9 @@
   "downloadCertificateError": "Sertifikatni yuklab olishda xatolik yuz berdi",
   "promo": {
     "brand": "MATH",
-    "nav": { "cta": "Bepul dars" },
+    "nav": {
+      "cta": "Bepul dars"
+    },
     "hero": {
       "badge": "Yangi guruhlarga qabul boshlandi",
       "titleStart": "Matematika bilan",
@@ -2009,18 +2002,38 @@
       "title": "IQmath nima beradi?",
       "subtitle": "Ta'lim jarayonini samarali va qulay qilish uchun barcha imkoniyatlar bir joyda.",
       "items": [
-        { "title": "Shaxsiy o'quv yo'li", "desc": "O'quvchining bilim darajasiga moslashtirilgan individual dastur va tavsiyalar." },
-        { "title": "Video darslar banki", "desc": "Istalgan vaqtda qayta ko'rish mumkin bo'lgan yuqori sifatli video materiallar." },
-        { "title": "Ota-onalar nazorati", "desc": "Farzandingizning o'zlashtirishini real vaqt rejimida kuzatib boring." },
-        { "title": "Test va olimpiada", "desc": "Milliy sertifikat va xalqaro olimpiadalarga maxsus tayyorgarlik." }
+        {
+          "title": "Shaxsiy o'quv yo'li",
+          "desc": "O'quvchining bilim darajasiga moslashtirilgan individual dastur va tavsiyalar."
+        },
+        {
+          "title": "Video darslar banki",
+          "desc": "Istalgan vaqtda qayta ko'rish mumkin bo'lgan yuqori sifatli video materiallar."
+        },
+        {
+          "title": "Ota-onalar nazorati",
+          "desc": "Farzandingizning o'zlashtirishini real vaqt rejimida kuzatib boring."
+        },
+        {
+          "title": "Test va olimpiada",
+          "desc": "Milliy sertifikat va xalqaro olimpiadalarga maxsus tayyorgarlik."
+        }
       ]
     },
     "stats": {
       "items": [
-        { "label": "O'quvchilar" },
-        { "label": "Video darslar" },
-        { "label": "Mamnunlik" },
-        { "label": "Yillik tajriba" }
+        {
+          "label": "O'quvchilar"
+        },
+        {
+          "label": "Video darslar"
+        },
+        {
+          "label": "Mamnunlik"
+        },
+        {
+          "label": "Yillik tajriba"
+        }
       ]
     },
     "segments": {
@@ -2028,10 +2041,22 @@
       "subtitle": "Har bir yosh toifasi uchun alohida ishlab chiqilgan dasturlar.",
       "cta": "Batafsil",
       "items": [
-        { "title": "1–4 sinflar", "desc": "Boshlang'ich tushunchalarni o'yin va qiziqarli mashqlar orqali mustahkamlash." },
-        { "title": "5–9 sinflar", "desc": "Mantiqiy fikrlash, algebra va geometriya asoslarini chuqur o'zlashtirish." },
-        { "title": "10–11 sinflar", "desc": "OTMga kirish imtihonlariga intensiv va natijaga yo'naltirilgan tayyorgarlik." },
-        { "title": "Ota-onalar", "desc": "Farzandingiz ta'limini nazorat qilish va sifatini baholash vositalari." }
+        {
+          "title": "1–4 sinflar",
+          "desc": "Boshlang'ich tushunchalarni o'yin va qiziqarli mashqlar orqali mustahkamlash."
+        },
+        {
+          "title": "5–9 sinflar",
+          "desc": "Mantiqiy fikrlash, algebra va geometriya asoslarini chuqur o'zlashtirish."
+        },
+        {
+          "title": "10–11 sinflar",
+          "desc": "OTMga kirish imtihonlariga intensiv va natijaga yo'naltirilgan tayyorgarlik."
+        },
+        {
+          "title": "Ota-onalar",
+          "desc": "Farzandingiz ta'limini nazorat qilish va sifatini baholash vositalari."
+        }
       ]
     },
     "form": {
@@ -2060,8 +2085,27 @@
       "error": "Xatolik yuz berdi. Iltimos, qaytadan urinib ko'ring.",
       "invalidPhone": "Telefon raqamni to'liq kiriting.",
       "requiredName": "Ismingizni kiriting.",
-      "roles": { "student": "O'quvchi", "parent": "Ota-ona", "teacher": "O'qituvchi" },
-      "regions": ["Toshkent shahri", "Toshkent viloyati", "Andijon", "Buxoro", "Farg'ona", "Jizzax", "Xorazm", "Namangan", "Navoiy", "Qashqadaryo", "Qoraqalpog'iston", "Samarqand", "Sirdaryo", "Surxondaryo"]
+      "roles": {
+        "student": "O'quvchi",
+        "parent": "Ota-ona",
+        "teacher": "O'qituvchi"
+      },
+      "regions": [
+        "Toshkent shahri",
+        "Toshkent viloyati",
+        "Andijon",
+        "Buxoro",
+        "Farg'ona",
+        "Jizzax",
+        "Xorazm",
+        "Namangan",
+        "Navoiy",
+        "Qashqadaryo",
+        "Qoraqalpog'iston",
+        "Samarqand",
+        "Sirdaryo",
+        "Surxondaryo"
+      ]
     },
     "footer": {
       "tagline": "Aniqlik bilan o'rganish.",
@@ -2155,34 +2199,34 @@
     "ungroupedTotal": "Guruhsiz o'quvchilar: {{count}} ta",
     "noUngrouped": "Guruhsiz o'quvchi qolmadi"
   },
-    "mentorTutorGroups": {
-      "menuLabel": "O'qituvchilar guruhlari",
-      "title": "O'qituvchilar guruhlari",
-      "subtitle": "Qaysi o'qituvchida qanday guruhlar borligi va ulardagi o'quvchilar",
-      "statTutors": "Jami o'qituvchilar",
-      "statTutorsWithGroups": "Guruhi bor o'qituvchilar",
-      "statGroups": "Jami guruhlar",
-      "statStudents": "Guruhlardagi o'quvchilar",
-      "searchPlaceholder": "O'qituvchi ismi, ID, telefon yoki guruh nomi...",
-      "onlyWithGroups": "Faqat guruhi borlar",
-      "groupsCount": "{{count}} ta guruh",
-      "studentsCount": "{{count}} ta o'quvchi",
-      "noGroups": "Bu o'qituvchida hali guruh yo'q",
-      "colGroup": "Guruh",
-      "colStudents": "O'quvchilar",
-      "colAverage": "O'rtacha ball",
-      "colCreated": "Yaratilgan",
-      "colRegion": "Hudud",
-      "noSearchResults": "Hech narsa topilmadi",
-      "empty": "Hozircha guruhlar yo'q",
-      "back": "O'qituvchilar guruhlariga qaytish",
-      "notFound": "Guruh topilmadi",
-      "noDescription": "Izoh kiritilmagan",
-      "tutor": "O'qituvchi",
-      "noStudents": "Guruhda hali o'quvchi yo'q",
-      "pendingInvitations": "Yuborilgan takliflar",
-      "awaiting": "Javob kutilmoqda"
-    },
+  "mentorTutorGroups": {
+    "menuLabel": "O'qituvchilar guruhlari",
+    "title": "O'qituvchilar guruhlari",
+    "subtitle": "Qaysi o'qituvchida qanday guruhlar borligi va ulardagi o'quvchilar",
+    "statTutors": "Jami o'qituvchilar",
+    "statTutorsWithGroups": "Guruhi bor o'qituvchilar",
+    "statGroups": "Jami guruhlar",
+    "statStudents": "Guruhlardagi o'quvchilar",
+    "searchPlaceholder": "O'qituvchi ismi, ID, telefon yoki guruh nomi...",
+    "onlyWithGroups": "Faqat guruhi borlar",
+    "groupsCount": "{{count}} ta guruh",
+    "studentsCount": "{{count}} ta o'quvchi",
+    "noGroups": "Bu o'qituvchida hali guruh yo'q",
+    "colGroup": "Guruh",
+    "colStudents": "O'quvchilar",
+    "colAverage": "O'rtacha ball",
+    "colCreated": "Yaratilgan",
+    "colRegion": "Hudud",
+    "noSearchResults": "Hech narsa topilmadi",
+    "empty": "Hozircha guruhlar yo'q",
+    "back": "O'qituvchilar guruhlariga qaytish",
+    "notFound": "Guruh topilmadi",
+    "noDescription": "Izoh kiritilmagan",
+    "tutor": "O'qituvchi",
+    "noStudents": "Guruhda hali o'quvchi yo'q",
+    "pendingInvitations": "Yuborilgan takliflar",
+    "awaiting": "Javob kutilmoqda"
+  },
   "questionPage": {
     "incompleteQuestion": "{{n}}-savolga to'liq javob bering. Testni to'liq bajaring!",
     "incompleteCount": "Javobsiz savollar: {{count}} ta",
@@ -2387,7 +2431,20 @@
     "noData": "Ma'lumot yo'q",
     "today": "Bugun",
     "yesterday": "Kecha",
-    "months": ["Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "Okt", "Noy", "Dek"]
+    "months": [
+      "Yan",
+      "Fev",
+      "Mar",
+      "Apr",
+      "May",
+      "Iyun",
+      "Iyul",
+      "Avg",
+      "Sen",
+      "Okt",
+      "Noy",
+      "Dek"
+    ]
   },
   "childPage": {
     "extendModal": {
@@ -2754,7 +2811,84 @@
     "drawerLast": "Oxirgi urinish",
     "drawerVideo": "Mavzu videosini ochish",
     "drawerCorrect": "To'g'ri javoblar",
+    "viewAll": "Barchasi ({{count}})",
+    "topicsMastered": "{{done}} / {{total}} mavzu o'zlashtirilgan",
     "drawerBest": "Eng yaxshi natija",
     "close": "Yopish"
+  },
+  "mentorAchievements": {
+    "menuLabel": "Yutuqlar",
+    "sectionLabel": "Yutuqlar",
+    "title": "Yutuqlar va medallar",
+    "subtitle": "O'quvchilar qaysi medallarni olgani va ular nima uchun berilishi",
+    "statAchievements": "Jami yutuqlar",
+    "statStudents": "Medal olgan o'quvchilar",
+    "statAwards": "Berilgan medallar",
+    "ofStudents": "{{count}} ta o'quvchidan",
+    "search": "Yutuq qidirish...",
+    "colMedal": "Medal",
+    "colName": "Nomi",
+    "colMentor": "Nima uchun beriladi",
+    "colCondition": "Shart",
+    "colEarned": "Olgan o'quvchilar",
+    "colLast": "Oxirgi berilgan",
+    "colStatus": "Holat",
+    "active": "Faol",
+    "inactive": "O'chirilgan",
+    "students": "{{count}} ta",
+    "empty": "Hali yutuqlar qo'shilmagan",
+    "noResults": "Hech narsa topilmadi",
+    "drawerTitle": "Medalni olgan o'quvchilar",
+    "drawerSearch": "Ism yoki ID bo'yicha qidirish...",
+    "drawerEmpty": "Bu medalni hali hech kim olmagan",
+    "loadMore": "Yana yuklash",
+    "claimed": "Ko'rgan",
+    "notClaimed": "Hali ko'rmagan",
+    "awardedAt": "Olingan",
+    "close": "Yopish",
+    "threshold": "≥ {{value}}",
+    "activityRate": "Faollik ko'rsatkichi",
+    "filterAllTypes": "Barcha turlar",
+    "typeLearning": "O'qish va rivojlanish",
+    "typeActivity": "Faollik va odat",
+    "typeResults": "Natija va reyting",
+    "typeSpecial": "Maxsus",
+    "filterAllTiers": "Barcha medallar",
+    "tierGold": "Oltin",
+    "tierSilver": "Kumush",
+    "tierBronze": "Bronza",
+    "filterAllStatus": "Barcha holatlar",
+    "statusEarned": "Olinganlar",
+    "statusNone": "Hech kim olmagan",
+    "statusInactive": "O'chirilgan",
+    "earnedBy": "{{count}} ta o'quvchi",
+    "never": "Hali berilmagan"
+  },
+  "studentAchievements": {
+    "menuLabel": "Yutuqlarim",
+    "title": "Yutuqlarim",
+    "subtitle": "O'qishdagi yutuqlaringiz, medallar va maxsus mukofotlar",
+    "statTotal": "Jami yutuq",
+    "statEarned": "Olingan",
+    "statLocked": "Olinmagan",
+    "collection": "Yutuqlar to'plami",
+    "catAll": "Barchasi",
+    "catLearning": "O'qish va rivojlanish",
+    "catActivity": "Faollik va odat",
+    "catResults": "Natija va reyting",
+    "catSpecial": "Maxsus yutuqlar",
+    "earnedSection": "Olingan yutuqlar ({{count}})",
+    "lockedSection": "Olinmagan yutuqlar ({{count}})",
+    "sortNewest": "Yangi olinganlar",
+    "sortTier": "Daraja bo'yicha",
+    "sortOrder": "Tartib bo'yicha",
+    "isNew": "Yangi",
+    "earnedAt": "{{date}} da olingan",
+    "noEarned": "Bu bo'limda hali olingan medal yo'q — oldinda!",
+    "noLocked": "Bu bo'limdagi barcha medallarni oldingiz!",
+    "noAchievements": "Hali yutuqlar qo'shilmagan",
+    "tierBronze": "Bronza",
+    "tierSilver": "Kumush",
+    "tierGold": "Oltin"
   }
 }

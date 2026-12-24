@@ -85,6 +85,10 @@ export const URLS = {
   studentMyPayments: '/api/v1/func_student/my-payments/',
   // ?student=<id> — ota-ona uchun farzand yutuqlari
   achievements: '/api/v1/func_student/achievements/',
+  achievementsNew: '/api/v1/func_student/achievements/new/',
+  achievementsClaim: '/api/v1/func_student/achievements/claim/',
+  mentorAchievements: '/api/v1/func_student/mentor/achievements/',
+  mentorAchievementStudents: (id) => `/api/v1/func_student/mentor/achievements/${id}/students/`,
   // Kundalik kirish mukofoti: GET holat, POST claim
   dailyReward: '/api/v1/func_student/daily-reward/',
   dailyRewardClaim: '/api/v1/func_student/daily-reward/claim/',

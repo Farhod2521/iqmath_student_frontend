@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { useTranslation } from 'react-i18next'
 import { get } from 'lodash'
@@ -8,7 +8,7 @@ import { KEYS } from '@/constants/key'
 import { URLS } from '@/constants/url'
 import ProfileHero from '../components/ProfileHero'
 import KpiCards from '../components/KpiCards'
-import LessonsCard from '../components/LessonsCard'
+import LessonsCard, { LessonsSummaryCard } from '../components/LessonsCard'
 import { RadarCard, WeakTopicsCard } from '../components/StrengthCards'
 import { DynamicsCard, HeatmapCard, PERIODS, WeekdayCard } from '../components/ActivityCards'
 import { AchievementsCard, BattleCard, LigaCard, RequestsCard, TimelineCard, WalletCard } from '../components/BottomCards'
@@ -44,6 +44,8 @@ const TutorStudentProfile = () => {
   const studentId = router.query.id
   const [tab, setTab] = useState('overview')
   const [period, setPeriod] = useState(30)
+  const [focusChapterId, setFocusChapterId] = useState(null)
+  const periodChecked = useRef(false)
 
   const { data, isLoading, isError } = useGetQuery({
     key: [KEYS.tutorStudentOverview, studentId],
@@ -53,6 +55,21 @@ const TutorStudentProfile = () => {
 
   const profile = get(data, 'data')
   const student = profile?.student
+
+  // Oxirgi 30 kunda natija bo'lmasa, grafik bo'sh turmasin — "Hammasi" tanlanadi
+  useEffect(() => {
+    if (!profile || periodChecked.current) return
+    periodChecked.current = true
+    const from = new Date()
+    from.setDate(from.getDate() - 30)
+    const fromIso = from.toISOString().slice(0, 10)
+    if (!profile.dynamics.some((item) => item.date >= fromIso)) setPeriod(0)
+  }, [profile])
+
+  const openTab = (key) => {
+    setTab(key)
+    if (key !== 'lessons') setFocusChapterId(null)
+  }
 
   const goBack = () => {
     if (student?.group_id) router.push(`/dashboard/tutor/groups/${student.group_id}`)
@@ -86,20 +103,17 @@ const TutorStudentProfile = () => {
     )
   }
 
-  const lessons = <LessonsCard subjects={profile.subjects} expanded={tab === 'lessons'} />
   const radar = <RadarCard radar={profile.radar} />
-  const weak = (
-    <WeakTopicsCard weak={profile.weak_topics} strong={profile.strong_topics} recommendation={profile.recommendation} />
-  )
+  const weakProps = { weak: profile.weak_topics, strong: profile.strong_topics, recommendation: profile.recommendation }
   const heatmap = <HeatmapCard heatmap={profile.heatmap} activeDays30={profile.kpi.active_days_30} />
   const dynamics = <DynamicsCard dynamics={profile.dynamics} period={period} onPeriod={setPeriod} />
   const battle = <BattleCard battle={profile.battle} />
-  const achievements = <AchievementsCard achievements={profile.achievements} compact={tab === 'overview'} />
+  const achievements = <AchievementsCard achievements={profile.achievements} compact={false} />
 
   return (
     <div className="relative flex flex-col gap-5 pb-6">
       {/* Navigatsiya */}
-      <div className="flex flex-wrap items-center gap-2 text-sm print:hidden">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm print:hidden">
         <button
           type="button"
           onClick={goBack}
@@ -139,7 +153,7 @@ const TutorStudentProfile = () => {
                 <button
                   key={item.key}
                   type="button"
-                  onClick={() => setTab(item.key)}
+                  onClick={() => openTab(item.key)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition sm:px-6 ${
                     isActive ? 'bg-[#2F6BFF] text-white shadow-[0_6px_16px_rgba(47,107,255,0.25)]' : 'text-[#374151] hover:bg-[#F1F4FA]'
                   }`}
@@ -169,32 +183,36 @@ const TutorStudentProfile = () => {
       </div>
 
       {tab === 'overview' ? (
-        <>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-[1.65fr_1fr_1fr]">
-            <div className="lg:col-span-2 2xl:col-span-1">{lessons}</div>
+        <div className="flex flex-col gap-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[1.45fr_1fr_1fr]">
+            <div className="min-w-0 lg:col-span-2 xl:col-span-1">
+              <LessonsSummaryCard
+                subjects={profile.subjects}
+                onOpenAll={() => openTab('lessons')}
+                onOpenChapter={(chapterId) => {
+                  setFocusChapterId(chapterId)
+                  setTab('lessons')
+                }}
+              />
+            </div>
             {radar}
-            {weak}
+            <WeakTopicsCard {...weakProps} compact />
           </div>
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-[1.3fr_1.25fr_1fr_1.1fr]">
             {heatmap}
             {dynamics}
-          </div>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
             {battle}
-            {achievements}
-            <div className="lg:col-span-2 2xl:col-span-1">
-              <TimelineCard timeline={profile.timeline} />
-            </div>
+            <TimelineCard timeline={profile.timeline} limit={4} />
           </div>
-        </>
+        </div>
       ) : null}
 
       {tab === 'lessons' ? (
         <>
-          {lessons}
+          <LessonsCard key={focusChapterId || 'all'} subjects={profile.subjects} focusChapterId={focusChapterId} />
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
             {radar}
-            {weak}
+            <WeakTopicsCard {...weakProps} />
           </div>
         </>
       ) : null}
